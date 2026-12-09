@@ -1,0 +1,11 @@
+{
+  "0": "Chickpea_Fusarium_Wilt",
+  "1": "Chickpea_Healthy",
+  "2": "Cotton_Bacterial_Blight",
+  "3": "Cotton_Healthy",
+  "4": "Maize_Common_Rust",
+  "5": "Maize_Healthy",
+  "6": "Not_a_Leaf",
+  "7": "Wheat_Healthy",
+  "8": "Wheat_Leaf_Blight"
+}

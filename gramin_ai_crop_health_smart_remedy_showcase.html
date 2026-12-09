@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gramin AI — Smart Village & Agri Health Platform</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter with Devanagari support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F8F5',
+            forest: {
+              DEFAULT: '#1B4332',
+              mid: '#2D6A4F',
+              light: '#40916C',
+              soft: '#E9F2EC',
+            },
+            wheat: {
+              DEFAULT: '#D97706',
+              soft: '#FEF3C7',
+              dark: '#92400E',
+            },
+            alert: {
+              DEFAULT: '#DC2626',
+              soft: '#FEE2E2',
+              dark: '#991B1B',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle scan beam and micro-animations */
+    @keyframes scanBeam {
+      0% { transform: translateY(0%); opacity: 0.9; }
+      50% { transform: translateY(220px); opacity: 1; }
+      100% { transform: translateY(0%); opacity: 0.9; }
+    }
+    .animate-scan-beam {
+      animation: scanBeam 1.6s ease-in-out infinite;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-slide-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    .drop-active {
+      border-color: #2D6A4F !important;
+      background-color: #E9F2EC !important;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-slate-800 font-sans antialiased selection:bg-forest-soft selection:text-forest">
+
+  <!-- ===================== TOP NAVIGATION BAR ===================== -->
+  <header class="sticky top-0 z-50 bg-ivory/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-forest flex items-center justify-center shadow-sm group-hover:bg-forest-mid transition-colors">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-bold text-lg text-forest tracking-tight block">Gramin AI</span>
+            <span class="text-[11px] font-medium text-slate-500 hidden sm:block" data-i18n="brand_sub">Smart Village & Agri Health</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="#demo" class="hover:text-forest transition-colors" data-i18n="nav_demo">Live Demo</a>
+          <a href="#crops" class="hover:text-forest transition-colors" data-i18n="nav_crops">Supported Crops</a>
+          <a href="#specs" class="hover:text-forest transition-colors" data-i18n="nav_specs">Model Specs</a>
+          <a href="#roadmap" class="hover:text-forest transition-colors" data-i18n="nav_roadmap">Platform Roadmap</a>
+        </nav>
+
+        <!-- Language Switcher & Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <div class="inline-flex items-center bg-white border border-slate-200 rounded-xl p-1 shadow-xs" role="group" aria-label="Language Switcher">
+            <button type="button" onclick="setLanguage('en')" id="lang-btn-en"
+              class="px-2.5 py-1 text-xs font-semibold rounded-lg transition-all bg-forest text-white">
+              EN
+            </button>
+            <button type="button" onclick="setLanguage('hi')" id="lang-btn-hi"
+              class="px-2.5 py-1 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-forest">
+              हिंदी
+            </button>
+            <button type="button" onclick="setLanguage('mr')" id="lang-btn-mr"
+              class="px-2.5 py-1 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-forest">
+              मराठी
+            </button>
+          </div>
+
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()"
+            class="md:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:text-forest"
+            aria-label="Toggle navigation menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200/70 space-y-1">
+        <a href="#demo" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-forest-soft hover:text-forest" data-i18n="nav_demo">Live Demo</a>
+        <a href="#crops" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-forest-soft hover:text-forest" data-i18n="nav_crops">Supported Crops</a>
+        <a href="#specs" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-forest-soft hover:text-forest" data-i18n="nav_specs">Model Specs</a>
+        <a href="#roadmap" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-forest-soft hover:text-forest" data-i18n="nav_roadmap">Platform Roadmap</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 1. HERO SECTION ===================== -->
+    <section class="relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-20">
+      <!-- Subtle decorative background glow -->
+      <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-forest-soft/70 blur-3xl opacity-70"></div>
+      <div class="pointer-events-none absolute top-32 -left-24 w-72 h-72 rounded-full bg-wheat-soft/60 blur-3xl opacity-60"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <!-- Eyebrow pill -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-forest-soft border border-forest/15 text-forest text-xs font-semibold mb-5">
+            <span class="w-2 h-2 rounded-full bg-forest-light animate-pulse"></span>
+            <span data-i18n="hero_eyebrow">Madhya Pradesh MVP • Module 1 & Module 5 Integrated</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12]" data-i18n="hero_title">
+            Offline-Ready AI Crop Disease Detection for Madhya Pradesh Farmers
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
+            Snap a single leaf photo to detect crop health, calibrate diagnostic confidence, and receive organic-first and traditional treatment advice in English, Hindi, or Marathi—even without rural internet access.
+          </p>
+
+          <!-- Highlight Badges -->
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-wheat"></span>
+              TensorFlow + MobileNetV3-Large
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-forest-mid"></span>
+              LiteRT / TFLite FP16 (~7.5 MB)
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Offline Mobile Ready
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+              5 MP Crops • 11 Classes
+            </span>
+          </div>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#demo" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-forest hover:bg-forest-mid text-white font-semibold text-sm shadow-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <circle cx="12" cy="13" r="3"/>
+              </svg>
+              <span data-i18n="cta_demo">Try Live Model Demo</span>
+            </a>
+            <a href="#specs" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-semibold text-sm shadow-xs transition-all">
+              <span data-i18n="cta_arch">Model Architecture</span>
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. INTERACTIVE AI CROP SCANNER & SMART REMEDY SHOWCASE ===================== -->
+    <section id="demo" class="py-10 sm:py-14 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header + Mode Toggle -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-mid" data-i18n="demo_kicker">Interactive Showcase • Module 1 + Module 5</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="demo_title">AI Crop Health Scanner & Smart Remedy Engine</h2>
+          </div>
+
+          <!-- Demo Mode vs Local API Mode Switcher -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <div class="inline-flex bg-white border border-slate-200 rounded-xl p-1 shadow-xs">
+              <button type="button" id="mode-demo-btn" onclick="setInferenceMode('demo')"
+                class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-forest text-white">
+                <span data-i18n="mode_demo">Demo Mode (Simulated)</span>
+              </button>
+              <button type="button" id="mode-api-btn" onclick="setInferenceMode('api')"
+                class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-forest">
+                <span data-i18n="mode_api">Local API Mode</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local API Endpoint Bar (Hidden in Demo Mode) -->
+        <div id="api-config-bar" class="hidden mb-6 bg-white border border-slate-200 rounded-2xl p-4 shadow-xs fade-slide-up">
+          <div class="flex flex-col md:flex-row md:items-center gap-3">
+            <div class="flex items-center gap-2 text-xs font-semibold text-forest shrink-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-wheat"></span>
+              <span data-i18n="api_endpoint_label">Local TFLite FastAPI / Flask Endpoint:</span>
+            </div>
+            <input id="api-endpoint-input" type="url" value="http://localhost:8000/predict"
+              class="flex-1 px-3 py-2 text-xs font-mono bg-ivory border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-mid/40 focus:border-forest-mid"
+              placeholder="http://localhost:8000/predict" />
+            <div class="text-[11px] text-slate-500">
+              POST <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-700">multipart/form-data (file)</code> → JSON <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-700">{class_id, confidence}</code>
+            </div>
+          </div>
+          <!-- Inline API Error / Status Banner -->
+          <div id="api-status-banner" class="hidden mt-3 px-3.5 py-2.5 rounded-xl text-xs font-medium"></div>
+        </div>
+
+        <!-- Main Two-Column Scanner Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- ========== LEFT COLUMN: UPLOAD, PREVIEW & 5 SAMPLE CARDS ========== -->
+          <div class="lg:col-span-5 space-y-5">
+
+            <!-- Image Preview / Drag-and-Drop Card -->
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-800" data-i18n="upload_heading">Leaf Image Input</h3>
+                <span id="input-source-pill" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-forest-soft text-forest">Sample Loaded</span>
+              </div>
+
+              <!-- Preview Viewport with Animated Scan Overlay -->
+              <div id="preview-frame" class="relative w-full h-60 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center mb-4">
+                <!-- SVG Sample Preview Container -->
+                <div id="preview-svg-holder" class="w-full h-full flex items-center justify-center"></div>
+                <!-- Custom Uploaded Image Element -->
+                <img id="preview-img-holder" alt="Uploaded crop leaf preview" class="hidden w-full h-full object-cover" />
+
+                <!-- Animated Scan Progress Overlay -->
+                <div id="scan-overlay" class="hidden absolute inset-0 bg-slate-900/70 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-white z-20">
+                  <div class="absolute inset-x-0 top-0 h-1 bg-emerald-400 shadow-[0_0_16px_4px_rgba(52,211,153,0.8)] animate-scan-beam"></div>
+                  <div class="w-10 h-10 rounded-full border-2 border-emerald-400/30 border-t-emerald-400 animate-spin mb-3"></div>
+                  <p id="scan-step-text" class="text-xs font-semibold tracking-wide text-center text-emerald-100">Resizing to 224×224...</p>
+                  <div class="mt-3 flex items-center gap-1.5">
+                    <span id="step-dot-0" class="w-6 h-1.5 rounded-full bg-emerald-400 transition-all"></span>
+                    <span id="step-dot-1" class="w-6 h-1.5 rounded-full bg-white/25 transition-all"></span>
+                    <span id="step-dot-2" class="w-6 h-1.5 rounded-full bg-white/25 transition-all"></span>
+                    <span id="step-dot-3" class="w-6 h-1.5 rounded-full bg-white/25 transition-all"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Drag & Drop / File Picker -->
+              <label id="drop-zone" for="leaf-file-input"
+                class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 rounded-xl bg-ivory/70 hover:bg-forest-soft/50 hover:border-forest-mid cursor-pointer transition-all text-center">
+                <svg class="w-6 h-6 text-forest-mid mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+                <span class="text-xs font-semibold text-slate-700" data-i18n="drop_cta">Drop a leaf photo here or tap to upload</span>
+                <span class="text-[11px] text-slate-500 mt-0.5" data-i18n="drop_sub">JPG, PNG, WEBP • Auto-resized to 224×224 RGB</span>
+                <input id="leaf-file-input" type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event)" />
+              </label>
+
+              <!-- Hidden Canvas for Client-Side Color Heuristic -->
+              <canvas id="heuristic-canvas" width="128" height="128" class="hidden"></canvas>
+            </div>
+
+            <!-- 5 Quick-Test Sample Cards -->
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-800" data-i18n="samples_heading">Quick-Test Field Samples</h3>
+                <span class="text-[11px] text-slate-500" data-i18n="samples_hint">Click any sample</span>
+              </div>
+              <div id="sample-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                <!-- Populated cleanly by JS with inline SVG artwork -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== RIGHT COLUMN: DIAGNOSIS, CONFIDENCE GATE & MODULE 5 REMEDY ENGINE ========== -->
+          <div class="lg:col-span-7 space-y-5">
+
+            <!-- Simulated Upload Notice Banner (Visible only on custom photo upload in Demo Mode) -->
+            <div id="simulated-upload-banner" class="hidden bg-wheat-soft border border-wheat/30 text-wheat-dark rounded-2xl px-4 py-3 text-xs font-medium flex items-start gap-2.5 fade-slide-up">
+              <svg class="w-4 h-4 shrink-0 mt-0.5 text-wheat" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <div>
+                <span class="font-bold" data-i18n="sim_banner_title">Simulated Demo Output:</span>
+                <span id="sim-banner-detail" data-i18n="sim_banner_desc">Using client-side color heuristic on your uploaded image. Switch to Local API Mode to connect your real trained .tflite model.</span>
+              </div>
+            </div>
+
+            <!-- Main Diagnosis & Confidence Calibration Card -->
+            <div id="diagnosis-card" class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs">
+              <!-- Top Row: Status Badge + Voice Readout -->
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span id="diag-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-alert-soft text-alert-dark">
+                      ● Damaged
+                    </span>
+                    <span id="diag-gate-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-forest-soft text-forest">
+                      Gate: Verified (≥75%)
+                    </span>
+                    <code id="diag-class-id" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">Soybean_Rust</code>
+                  </div>
+                  <h3 id="diag-title" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Soybean — Rust</h3>
+                  <p id="diag-subtitle" class="text-xs text-slate-500 mt-0.5">MP Kharif Staple • Fungal Foliar Infection</p>
+                </div>
+
+                <!-- Web Speech API Voice Readout Button -->
+                <button type="button" id="voice-readout-btn" onclick="toggleVoiceReadout()"
+                  class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-forest-soft hover:bg-forest text-forest hover:text-white text-xs font-semibold transition-all border border-forest/15 shrink-0">
+                  <svg id="voice-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                  </svg>
+                  <span id="voice-btn-label" data-i18n="voice_listen">Listen Diagnosis</span>
+                </button>
+              </div>
+
+              <!-- Speech Status Feedback (subtle inline note if needed) -->
+              <div id="voice-feedback" class="hidden mt-3 text-[11px] font-medium text-forest-mid bg-forest-soft/60 px-3 py-1.5 rounded-lg"></div>
+
+              <!-- Confidence Calibration Progress Bar (3-Tier Gate Visualization) -->
+              <div class="mt-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-700" data-i18n="conf_label">Calibrated Confidence</span>
+                    <span class="text-[11px] text-slate-400">(T = 1.42)</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <!-- Toggle between Calibrated vs Raw Softmax -->
+                    <button type="button" id="raw-toggle-btn" onclick="toggleRawConfidence()"
+                      class="text-[11px] font-semibold text-forest-mid hover:underline">
+                      <span id="raw-readout-text">Raw Softmax: 97%</span>
+                    </button>
+                    <span id="conf-value-text" class="font-display text-lg font-extrabold text-slate-900">89%</span>
+                  </div>
+                </div>
+
+                <!-- Bar Container with 50% and 75% Threshold Markers -->
+                <div class="relative pt-1 pb-6">
+                  <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+                    <div id="conf-bar-fill" class="h-full rounded-full bg-forest-mid transition-all duration-700 ease-out" style="width: 89%;"></div>
+                  </div>
+                  <!-- 50% Reject Threshold Marker -->
+                  <div class="absolute top-0 bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                    <div class="w-0.5 h-5 bg-alert/70"></div>
+                    <span class="text-[10px] font-semibold text-alert mt-0.5 whitespace-nowrap" data-i18n="gate_50">50% Reject</span>
+                  </div>
+                  <!-- 75% Verified Threshold Marker -->
+                  <div class="absolute top-0 bottom-4 left-3/4 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                    <div class="w-0.5 h-5 bg-forest/80"></div>
+                    <span class="text-[10px] font-semibold text-forest mt-0.5 whitespace-nowrap" data-i18n="gate_75">75% Verified</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Warning Gate Box (50% - 74%: Top-2 Candidates + Retake Tips) -->
+              <div id="warning-gate-box" class="hidden mt-3 p-4 rounded-xl bg-wheat-soft/70 border border-wheat/30 fade-slide-up">
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-wheat shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                  <div class="w-full">
+                    <h4 class="text-xs font-bold text-wheat-dark" data-i18n="warn_gate_title">Low Confidence Gate (50%–74%) — Retake Recommended</h4>
+                    <p class="text-xs text-amber-900/90 mt-1" data-i18n="warn_gate_desc">
+                      Confidence is below the 75% verification threshold. Review the top 2 candidates below and capture a closer, well-lit photo of a single leaf before applying any treatment.
+                    </p>
+                    <div id="top2-list" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reject Gate Box (<50% or Not_a_Leaf) -->
+              <div id="reject-gate-box" class="hidden mt-3 p-4 rounded-xl bg-alert-soft/80 border border-alert/25 fade-slide-up">
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-alert shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                  </svg>
+                  <div>
+                    <h4 class="text-xs font-bold text-alert-dark" data-i18n="reject_gate_title">Image Rejected — Not a Recognizable Crop Leaf</h4>
+                    <p class="text-xs text-red-900/90 mt-1" data-i18n="reject_gate_desc">
+                      The Not_a_Leaf rejection class blocked treatment recommendations to prevent false advice. Please hold your camera 15–20 cm from a single sunlit leaf with minimal soil in the background.
+                    </p>
+                    <ul class="mt-2.5 space-y-1 text-xs text-red-900/85 list-disc list-inside" id="reject-tips-list">
+                      <li data-i18n="tip_1">Place one affected leaf flat in the center of the frame.</li>
+                      <li data-i18n="tip_2">Avoid blurry motion, heavy shadows, or distant wide-field shots.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Module 5: Smart Remedy Engine Card -->
+            <div id="remedy-engine-card" class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-forest-mid" data-i18n="mod5_kicker">Module 5 • Offline Lookup Table</span>
+                  <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="mod5_title">Smart Remedy Engine</h3>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-ivory border border-slate-200 text-slate-600">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span data-i18n="mod5_badge">Organic-First Protocol</span>
+                </span>
+              </div>
+
+              <!-- 3 Remedy Tabs -->
+              <div class="grid grid-cols-3 gap-2 p-1 bg-ivory rounded-xl border border-slate-200/80 mb-4" role="tablist">
+                <button type="button" id="tab-organic" onclick="setRemedyTab('organic')" role="tab"
+                  class="px-2.5 py-2 rounded-lg text-xs font-bold transition-all bg-forest text-white shadow-xs">
+                  <span data-i18n="tab_organic">Organic First</span>
+                </button>
+                <button type="button" id="tab-traditional" onclick="setRemedyTab('traditional')" role="tab"
+                  class="px-2.5 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-wheat-dark">
+                  <span data-i18n="tab_traditional">Traditional Remedies</span>
+                </button>
+                <button type="button" id="tab-chemical" onclick="setRemedyTab('chemical')" role="tab"
+                  class="px-2.5 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-alert-dark">
+                  <span data-i18n="tab_chemical">Chemical (Severe)</span>
+                </button>
+              </div>
+
+              <!-- Active Tab Content Area -->
+              <div id="remedy-content-area" class="min-h-[150px] fade-slide-up">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. SUPPORTED MP CROPS & 11-CLASS DATASET COVERAGE ===================== -->
+    <section id="crops" class="py-12 sm:py-16 border-t border-slate-200/80 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-forest-mid" data-i18n="crops_kicker">Madhya Pradesh Priority Coverage</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="crops_title">5 Staple Crops • 11 Curated Classes</h2>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="crops_desc">
+            Focused on Madhya Pradesh's dominant Kharif and Rabi crops, paired with a dedicated non-leaf rejection class to ensure reliable field diagnostics.
+          </p>
+        </div>
+
+        <!-- 5 Crop Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Soybean -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-forest-mid/50 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-9 h-9 rounded-xl bg-forest-soft text-forest flex items-center justify-center font-bold text-sm">01</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-wheat-soft text-wheat-dark">Kharif #1</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900" data-i18n="crop_soybean">Soybean</h3>
+            <p class="text-xs text-slate-500 mt-0.5">India's top producer (~44L ha)</p>
+            <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+              <div class="text-xs font-mono text-forest bg-forest-soft/70 px-2 py-1 rounded-lg">Soybean_Healthy</div>
+              <div class="text-xs font-mono text-alert-dark bg-alert-soft/70 px-2 py-1 rounded-lg">Soybean_Rust</div>
+            </div>
+          </div>
+
+          <!-- Wheat -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-forest-mid/50 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-9 h-9 rounded-xl bg-forest-soft text-forest flex items-center justify-center font-bold text-sm">02</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700">Rabi Core</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900" data-i18n="crop_wheat">Wheat</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Dominant MP winter cereal</p>
+            <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+              <div class="text-xs font-mono text-forest bg-forest-soft/70 px-2 py-1 rounded-lg">Wheat_Healthy</div>
+              <div class="text-xs font-mono text-alert-dark bg-alert-soft/70 px-2 py-1 rounded-lg">Wheat_Leaf_Blight</div>
+            </div>
+          </div>
+
+          <!-- Chickpea -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-forest-mid/50 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-9 h-9 rounded-xl bg-forest-soft text-forest flex items-center justify-center font-bold text-sm">03</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800">Pulses #1</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900" data-i18n="crop_chickpea">Chickpea (Gram)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">~32% of national pulse share</p>
+            <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+              <div class="text-xs font-mono text-forest bg-forest-soft/70 px-2 py-1 rounded-lg">Chickpea_Healthy</div>
+              <div class="text-xs font-mono text-alert-dark bg-alert-soft/70 px-2 py-1 rounded-lg">Chickpea_Fusarium_Wilt</div>
+            </div>
+          </div>
+
+          <!-- Cotton -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-forest-mid/50 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-9 h-9 rounded-xl bg-forest-soft text-forest flex items-center justify-center font-bold text-sm">04</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">Malwa & Nimar</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900" data-i18n="crop_cotton">Cotton</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Primary regional cash crop</p>
+            <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+              <div class="text-xs font-mono text-forest bg-forest-soft/70 px-2 py-1 rounded-lg">Cotton_Healthy</div>
+              <div class="text-xs font-mono text-alert-dark bg-alert-soft/70 px-2 py-1 rounded-lg">Cotton_Bacterial_Blight</div>
+            </div>
+          </div>
+
+          <!-- Maize -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-forest-mid/50 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-9 h-9 rounded-xl bg-forest-soft text-forest flex items-center justify-center font-bold text-sm">05</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-wheat-soft text-wheat-dark">Rank #2 India</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900" data-i18n="crop_maize">Maize</h3>
+            <p class="text-xs text-slate-500 mt-0.5">High-yield Kharif grain crop</p>
+            <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+              <div class="text-xs font-mono text-forest bg-forest-soft/70 px-2 py-1 rounded-lg">Maize_Healthy</div>
+              <div class="text-xs font-mono text-alert-dark bg-alert-soft/70 px-2 py-1 rounded-lg">Maize_Common_Rust</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11th Class Rejection Callout + Dataset Hygiene Note -->
+        <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-alert/20 border border-alert/40 text-red-300 flex items-center justify-center font-bold text-sm shrink-0">11</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-sm">Rejection Guardrail Class</h3>
+                <code class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-emerald-300">Not_a_Leaf</code>
+              </div>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                Trained on 1,500 non-crop scenes (soil, streets, buildings, sky, hands—excluding forest foliage) so accidental uploads never trigger false disease alerts.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-forest-soft/70 border border-forest/15 rounded-2xl p-5 flex flex-col justify-center">
+            <h3 class="font-display font-bold text-sm text-forest" data-i18n="hygiene_title">Leakage-Free 70 / 15 / 15 Stratified Pipeline</h3>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed" data-i18n="hygiene_desc">
+              Pre-augmented folders are excluded before splitting and exact duplicates are removed via MD5 hashing. The 15% test split prioritizes outdoor farm photographs while keeping at least half of real-field samples in training to eliminate the lab-to-field accuracy drop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. TECHNICAL MODEL ARCHITECTURE & PIPELINE SUMMARY ===================== -->
+    <section id="specs" class="py-12 sm:py-16 bg-white border-y border-slate-200/80 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-forest-mid" data-i18n="specs_kicker">Engineering Specifications</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="specs_title">Model Architecture & Module Contract</h2>
+        </div>
+
+        <!-- 4 Spec Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="bg-ivory border border-slate-200/90 rounded-2xl p-5">
+            <div class="text-xs font-bold text-forest-mid uppercase tracking-wider mb-1">Backbone</div>
+            <div class="font-display text-lg font-extrabold text-slate-900">MobileNetV3-Large</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              2-stage TensorFlow/Keras transfer learning (frozen head at LR <code class="font-mono">1e-3</code>, then top-30 layer fine-tuning at <code class="font-mono">1e-5</code>) with field augmentations and class-weighted loss.
+            </p>
+          </div>
+
+          <div class="bg-ivory border border-slate-200/90 rounded-2xl p-5">
+            <div class="text-xs font-bold text-wheat uppercase tracking-wider mb-1">Calibration</div>
+            <div class="font-display text-lg font-extrabold text-slate-900">Temp. Scaling + Gate</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Divides raw logits by validation-tuned scalar <em>T</em> before Softmax to prevent overconfidence, feeding a 3-tier gate (≥75% Pass, 50–74% Retake, &lt;50% Reject).
+            </p>
+          </div>
+
+          <div class="bg-ivory border border-slate-200/90 rounded-2xl p-5">
+            <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">Mobile Export</div>
+            <div class="font-display text-lg font-extrabold text-slate-900">TFLite FP16 (~7.5 MB)</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Quantized via LiteRT <code class="font-mono">TFLiteConverter</code> for fast 100% offline inference (~45 ms) on budget Android devices in low-connectivity villages.
+            </p>
+          </div>
+
+          <div class="bg-ivory border border-slate-200/90 rounded-2xl p-5">
+            <div class="text-xs font-bold text-sky-700 uppercase tracking-wider mb-1">Decoupled Engine</div>
+            <div class="font-display text-lg font-extrabold text-slate-900">JSON / SQLite Bridge</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Neural network emits only <code class="font-mono">class_id</code> + <code class="font-mono">confidence</code>. Remedies and EN/HI/MR translations live locally so agricultural advice updates without retraining.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual JSON Contract Preview -->
+        <div class="bg-slate-900 rounded-2xl p-5 sm:p-6 text-slate-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Live Model Output Contract (Module 1 → Module 5)</span>
+              <p class="text-xs text-slate-400 mt-0.5">Reflects the currently active prediction from the interactive scanner above.</p>
+            </div>
+            <button type="button" id="copy-json-btn" onclick="copyJsonContract()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+              </svg>
+              <span id="copy-json-label">Copy JSON</span>
+            </button>
+          </div>
+          <pre id="json-contract-preview" class="text-xs sm:text-sm font-mono text-emerald-300 bg-slate-950/80 border border-slate-800 rounded-xl p-4 overflow-x-auto leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. GRAMIN AI FULL PLATFORM ROADMAP (6 MODULES) ===================== -->
+    <section id="roadmap" class="py-12 sm:py-16 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-forest-mid" data-i18n="road_kicker">Platform Vision</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="road_title">Gramin AI Full Ecosystem Roadmap</h2>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="road_desc">
+            Six modular pillars designed to bring offline agricultural intelligence, livestock care, and civic issue reporting into a single village-first mobile app.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Module 1 -->
+          <div class="bg-white border-2 border-forest/30 rounded-2xl p-5 shadow-xs relative">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-400">MODULE 01</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-forest text-white">Active Showcase</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900">AI Crop Disease Detection</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Offline leaf image scanning, calibrated confidence scoring, organic-first guidance, and TFLite mobile inference.
+            </p>
+          </div>
+
+          <!-- Module 2 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-400">MODULE 02</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Planned</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900">AI Livestock Health Care</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Photo-based cattle & livestock symptom screening, first-aid steps, veterinary referral tips, and emergency alerts.
+            </p>
+          </div>
+
+          <!-- Module 3 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-400">MODULE 03</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Planned</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900">Traditional Knowledge Hub</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Audio/video farming wisdom, herbal biopesticide recipes, community submissions, and KVK expert verification.
+            </p>
+          </div>
+
+          <!-- Module 4 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-400">MODULE 04</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Planned</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900">Smart Village Issue Reporting</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Geo-tagged photo reporting for street lights, water leaks, roads, drainage, and stray animals with tracking dashboard.
+            </p>
+          </div>
+
+          <!-- Module 5 -->
+          <div class="bg-white border-2 border-forest-mid/25 rounded-2xl p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-400">MODULE 05</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-forest-soft text-forest">Integrated</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900">Smart Remedy Engine</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Structured offline treatment database prioritizing organic solutions and traditional practices before chemical fallbacks.
+            </p>
+          </div>
+
+          <!-- Module 6 -->
+          <div class="bg-white border-2 border-wheat/30 rounded-2xl p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-400">MODULE 06</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-wheat-soft text-wheat-dark">Preview Active</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900">Multilingual Voice Assistant</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Hindi, Marathi, and English voice readout and navigation built for accessible hands-free use across rural communities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 6. FOOTER ===================== -->
+  <footer class="bg-forest text-emerald-50 py-10 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/15">
+        <div>
+          <div class="font-display font-bold text-lg text-white">Gramin AI — Smart Village & Agri Health Platform</div>
+          <p class="text-xs text-emerald-200/80 mt-1">Madhya Pradesh Crop Health MVP • TensorFlow MobileNetV3-Large & LiteRT Offline Architecture</p>
+        </div>
+        <div class="flex flex-wrap gap-4 text-xs font-medium text-emerald-100/90">
+          <a href="#demo" class="hover:text-white transition-colors" data-i18n="nav_demo">Live Demo</a>
+          <a href="#crops" class="hover:text-white transition-colors" data-i18n="nav_crops">Supported Crops</a>
+          <a href="#specs" class="hover:text-white transition-colors" data-i18n="nav_specs">Model Specs</a>
+          <a href="#roadmap" class="hover:text-white transition-colors" data-i18n="nav_roadmap">Platform Roadmap</a>
+        </div>
+      </div>
+      <div class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-emerald-200/80">
+        <p data-i18n="footer_disclaimer">
+          Advisory Notice: Chemical pesticide and fungicide dosages should always be verified with your local Krishi Vigyan Kendra (KVK) or state agriculture officer before field application.
+        </p>
+        <span class="shrink-0 text-emerald-300/70">Gramin AI Showcase</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== APPLICATION JAVASCRIPT ===================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. MULTILINGUAL UI DICTIONARY (EN / HI / MR)
+    // -------------------------------------------------------------------------
+    const UI_STRINGS = {
+      en: {
+        brand_sub: "Smart Village & Agri Health",
+        nav_demo: "Live Demo",
+        nav_crops: "Supported Crops",
+        nav_specs: "Model Specs",
+        nav_roadmap: "Platform Roadmap",
+        hero_eyebrow: "Madhya Pradesh MVP • Module 1 & Module 5 Integrated",
+        hero_title: "Offline-Ready AI Crop Disease Detection for Madhya Pradesh Farmers",
+        hero_subtitle: "Snap a single leaf photo to detect crop health, calibrate diagnostic confidence, and receive organic-first and traditional treatment advice in English, Hindi, or Marathi—even without rural internet access.",
+        cta_demo: "Try Live Model Demo",
+        cta_arch: "Model Architecture",
+        demo_kicker: "Interactive Showcase • Module 1 + Module 5",
+        demo_title: "AI Crop Health Scanner & Smart Remedy Engine",
+        mode_demo: "Demo Mode (Simulated)",
+        mode_api: "Local API Mode",
+        api_endpoint_label: "Local TFLite FastAPI / Flask Endpoint:",
+        upload_heading: "Leaf Image Input",
+        drop_cta: "Drop a leaf photo here or tap to upload",
+        drop_sub: "JPG, PNG, WEBP • Auto-resized to 224×224 RGB",
+        samples_heading: "Quick-Test Field Samples",
+        samples_hint: "Click any sample",
+        sim_banner_title: "Simulated Demo Output:",
+        sim_banner_desc: "Using client-side color heuristic on your uploaded image. Switch to Local API Mode to run live .tflite inference.",
+        voice_listen: "Listen Diagnosis",
+        voice_stop: "Stop Audio",
+        conf_label: "Calibrated Confidence",
+        gate_50: "50% Reject",
+        gate_75: "75% Verified",
+        warn_gate_title: "Low Confidence Gate (50%–74%) — Retake Recommended",
+        warn_gate_desc: "Confidence is below the 75% verification threshold. Review the top 2 candidates below and capture a closer, well-lit photo of a single leaf before applying treatment.",
+        reject_gate_title: "Image Rejected — Not a Recognizable Crop Leaf",
+        reject_gate_desc: "The Not_a_Leaf rejection class blocked treatment recommendations to prevent false advice. Please hold your camera 15–20 cm from a single sunlit leaf with minimal soil in the background.",
+        tip_1: "Place one affected leaf flat in the center of the frame.",
+        tip_2: "Avoid blurry motion, heavy shadows, or distant wide-field shots.",
+        mod5_kicker: "Module 5 • Offline Lookup Table",
+        mod5_title: "Smart Remedy Engine",
+        mod5_badge: "Organic-First Protocol",
+        tab_organic: "Organic First",
+        tab_traditional: "Traditional Remedies",
+        tab_chemical: "Chemical (Severe)",
+        crops_kicker: "Madhya Pradesh Priority Coverage",
+        crops_title: "5 Staple Crops • 11 Curated Classes",
+        crops_desc: "Focused on Madhya Pradesh's dominant Kharif and Rabi crops, paired with a dedicated non-leaf rejection class to ensure reliable field diagnostics.",
+        crop_soybean: "Soybean",
+        crop_wheat: "Wheat",
+        crop_chickpea: "Chickpea (Gram)",
+        crop_cotton: "Cotton",
+        crop_maize: "Maize",
+        hygiene_title: "Leakage-Free 70 / 15 / 15 Stratified Pipeline",
+        hygiene_desc: "Pre-augmented folders are excluded before splitting and exact duplicates are removed via MD5 hashing. The 15% test split prioritizes outdoor farm photographs while keeping at least half of real-field samples in training to eliminate the lab-to-field accuracy drop.",
+        specs_kicker: "Engineering Specifications",
+        specs_title: "Model Architecture & Module Contract",
+        road_kicker: "Platform Vision",
+        road_title: "Gramin AI Full Ecosystem Roadmap",
+        road_desc: "Six modular pillars designed to bring offline agricultural intelligence, livestock care, and civic issue reporting into a single village-first mobile app.",
+        footer_disclaimer: "Advisory Notice: Chemical pesticide and fungicide dosages should always be verified with your local Krishi Vigyan Kendra (KVK) or state agriculture officer before field application.",
+        status_healthy: "Healthy",
+        status_damaged: "Damaged",
+        status_low: "Low Confidence",
+        status_reject: "Not a Leaf",
+        gate_pass: "Gate: Verified (≥75%)",
+        gate_warn: "Gate: Warning (50%–74%)",
+        gate_rej: "Gate: Rejected (<50% / Non-Leaf)",
+        kvk_warning: "Use chemical treatment ONLY if >25% foliage is affected and organic sprays fail. Verify exact dosage with your local Krishi Vigyan Kendra (KVK).",
+        remedy_blocked_msg: "Treatment recommendations are intentionally withheld until a clear leaf image passes the 50% confidence gate."
+      },
+      hi: {
+        brand_sub: "स्मार्ट ग्राम एवं कृषि स्वास्थ्य मंच",
+        nav_demo: "लाइव डेमो",
+        nav_crops: "प्रमुख फसलें",
+        nav_specs: "मॉडल तकनीक",
+        nav_roadmap: "प्लेटफॉर्म रोडमैप",
+        hero_eyebrow: "मध्य प्रदेश MVP • मॉड्यूल 1 और मॉड्यूल 5 एकीकृत",
+        hero_title: "मध्य प्रदेश के किसानों के लिए ऑफ़लाइन AI फसल रोग पहचान",
+        hero_subtitle: "पत्ती की एक तस्वीर लें और फसल का स्वास्थ्य, सटीक विश्वास स्कोर (Confidence Score) तथा जैविक व पारंपरिक उपचार हिंदी, मराठी या अंग्रेज़ी में पाएं—बिना इंटरनेट के भी।",
+        cta_demo: "लाइव मॉडल डेमो देखें",
+        cta_arch: "मॉडल संरचना",
+        demo_kicker: "इंटरएक्टिव डेमो • मॉड्यूल 1 + मॉड्यूल 5",
+        demo_title: "AI फसल स्वास्थ्य स्कैनर और स्मार्ट उपचार इंजन",
+        mode_demo: "डेमो मोड (सिमुलेटेड)",
+        mode_api: "लोकल API मोड",
+        api_endpoint_label: "लोकल TFLite FastAPI / Flask एंडपॉइंट:",
+        upload_heading: "पत्ती की फोटो अपलोड करें",
+        drop_cta: "यहाँ पत्ती की फोटो खींचें या अपलोड करने के लिए टैप करें",
+        drop_sub: "JPG, PNG, WEBP • स्वतः 224×224 RGB में रूपांतरित",
+        samples_heading: "त्वरित परीक्षण सैंपल",
+        samples_hint: "किसी भी सैंपल पर क्लिक करें",
+        sim_banner_title: "सिमुलेटेड डेमो परिणाम:",
+        sim_banner_desc: "आपकी अपलोड की गई फोटो पर क्लाइंट-साइड रंग विश्लेषण उपयोग किया गया है। लाइव .tflite मॉडल के लिए लोकल API मोड चुनें।",
+        voice_listen: "परिणाम सुनें",
+        voice_stop: "ऑडियो रोकें",
+        conf_label: "कैलिब्रेटेड विश्वास स्कोर",
+        gate_50: "50% अस्वीकार",
+        gate_75: "75% सत्यापित",
+        warn_gate_title: "कम विश्वास गेट (50%–74%) — दोबारा फोटो लें",
+        warn_gate_desc: "स्कोर 75% सत्यापन सीमा से नीचे है। कृपया नीचे दिए गए शीर्ष 2 विकल्प देखें और उपचार से पहले अच्छी रोशनी में एक पत्ती की स्पष्ट फोटो लें।",
+        reject_gate_title: "फोटो अस्वीकृत — यह फसल की पत्ती नहीं है",
+        reject_gate_desc: "गलत सलाह से बचाने के लिए Not_a_Leaf क्लास ने उपचार रोक दिया है। कृपया धूप में एक पत्ती के 15–20 सेमी पास से स्पष्ट फोटो लें।",
+        tip_1: "प्रभावित पत्ती को फ्रेम के बीच में सीधा रखें।",
+        tip_2: "धुंधली फोटो, गहरी छाया या दूर से ली गई खेत की फोटो से बचें।",
+        mod5_kicker: "मॉड्यूल 5 • ऑफ़लाइन उपचार डेटाबेस",
+        mod5_title: "स्मार्ट उपचार इंजन",
+        mod5_badge: "जैविक-प्रथम प्रोटोकॉल",
+        tab_organic: "जैविक (प्रथम)",
+        tab_traditional: "पारंपरिक उपाय",
+        tab_chemical: "रासायनिक (गंभीर स्थिति)",
+        crops_kicker: "मध्य प्रदेश की प्रमुख फसलें",
+        crops_title: "5 मुख्य फसलें • 11 प्रशिक्षित वर्ग",
+        crops_desc: "मध्य प्रदेश की प्रमुख खरीफ और रबी फसलों के लिए तैयार, साथ में गलत फोटो रोकने हेतु Not_a_Leaf अस्वीकृति वर्ग।",
+        crop_soybean: "सोयाबीन",
+        crop_wheat: "गेहूँ",
+        crop_chickpea: "चना",
+        crop_cotton: "कपास",
+        crop_maize: "मक्का",
+        hygiene_title: "लीकेज-मुक्त 70 / 15 / 15 डेटासेट पाइपलाइन",
+        hygiene_desc: "विभाजन से पहले प्री-ऑगमेंटेड फ़ोल्डर हटाए जाते हैं और MD5 हैशिंग से डुप्लिकेट फोटो साफ की जाती हैं। 15% टेस्ट सेट में वास्तविक खेत की फोटो को प्राथमिकता दी गई है।",
+        specs_kicker: "तकनीकी विवरण",
+        specs_title: "मॉडल आर्किटेक्चर और मॉड्यूल कॉन्ट्रैक्ट",
+        road_kicker: "प्लेटफॉर्म विज़न",
+        road_title: "ग्रामीण AI संपूर्ण प्लेटफॉर्म रोडमैप",
+        road_desc: "ऑफ़लाइन कृषि AI, पशु स्वास्थ्य, पारंपरिक ज्ञान और ग्राम समस्या रिपोर्टिंग को एक साथ जोड़ने वाले 6 मॉड्यूल।",
+        footer_disclaimer: "सलाह सूचना: किसी भी रासायनिक कीटनाशक या फफूंदनाशी की सटीक मात्रा का उपयोग करने से पहले अपने स्थानीय कृषि विज्ञान केंद्र (KVK) से पुष्टि अवश्य करें।",
+        status_healthy: "स्वस्थ फसल",
+        status_damaged: "रोगग्रस्त",
+        status_low: "कम विश्वास",
+        status_reject: "पत्ती नहीं है",
+        gate_pass: "गेट: सत्यापित (≥75%)",
+        gate_warn: "गेट: चेतावनी (50%–74%)",
+        gate_rej: "गेट: अस्वीकृत (<50% / गैर-पत्ती)",
+        kvk_warning: "रासायनिक दवा का उपयोग केवल तभी करें जब >25% फसल प्रभावित हो और जैविक उपाय काम न करें। सटीक मात्रा के लिए स्थानीय कृषि विज्ञान केंद्र (KVK) से परामर्श लें।",
+        remedy_blocked_msg: "जब तक स्पष्ट पत्ती की फोटो 50% विश्वास सीमा पार नहीं करती, उपचार सुझाव सुरक्षित रूप से रोके गए हैं।"
+      },
+      mr: {
+        brand_sub: "स्मार्ट ग्राम व कृषी आरोग्य मंच",
+        nav_demo: "थेट डेमो",
+        nav_crops: "समाविष्ट पिके",
+        nav_specs: "मॉडेल तपशील",
+        nav_roadmap: "प्लॅटफॉर्म रोडमॅप",
+        hero_eyebrow: "मध्य प्रदेश MVP • मॉड्यूल 1 आणि मॉड्यूल 5 एकत्रित",
+        hero_title: "मध्य प्रदेशातील शेतकऱ्यांसाठी ऑफलाइन AI पीक रोग निदान",
+        hero_subtitle: "पानाचा फक्त एक फोटो काढा आणि पिकाचे आरोग्य, विश्वासार्हता स्कोअर तसेच सेंद्रिय व पारंपरिक उपाय मराठी, हिंदी किंवा इंग्रजीत मिळवा—इंटरनेटशिवायही.",
+        cta_demo: "थेट मॉडेल डेमो पहा",
+        cta_arch: "मॉडेल रचना",
+        demo_kicker: "इंटरअॅक्टिव्ह डेमो • मॉड्यूल 1 + मॉड्यूल 5",
+        demo_title: "AI पीक आरोग्य स्कॅनर आणि स्मार्ट उपाय इंजिन",
+        mode_demo: "डेमो मोड (सिम्युलेटेड)",
+        mode_api: "लोकल API मोड",
+        api_endpoint_label: "लोकल TFLite FastAPI / Flask एंडपॉइंट:",
+        upload_heading: "पानाचा फोटो अपलोड करा",
+        drop_cta: "पानाचा फोटो येथे टाका किंवा अपलोड करण्यासाठी टॅप करा",
+        drop_sub: "JPG, PNG, WEBP • आपोआप 224×224 RGB मध्ये रूपांतरित",
+        samples_heading: "झटपट चाचणी नमुने",
+        samples_hint: "कोणत्याही नमुन्यावर क्लिक करा",
+        sim_banner_title: "सिम्युलेटेड डेमो निकाल:",
+        sim_banner_desc: "तुमच्या फोटोवर ब्राउझर रंग विश्लेषण वापरले आहे. थेट .tflite मॉडेलसाठी लोकल API मोड निवडा.",
+        voice_listen: "निदान ऐका",
+        voice_stop: "ऑडिओ थांबवा",
+        conf_label: "कॅलिब्रेटेड विश्वास स्कोअर",
+        gate_50: "50% नकार",
+        gate_75: "75% सत्यापित",
+        warn_gate_title: "कमी विश्वास गेट (50%–74%) — पुन्हा फोटो काढा",
+        warn_gate_desc: "स्कोअर 75% मर्यादेपेक्षा कमी आहे. खालील शीर्ष 2 पर्याय पहा आणि उपायापूर्वी स्वच्छ प्रकाशात एका पानाचा जवळून फोटो घ्या.",
+        reject_gate_title: "फोटो नाकारला — हे पिकाचे पान नाही",
+        reject_gate_desc: "चुकीचा सल्ला टाळण्यासाठी Not_a_Leaf वर्गाने उपाय थांबवले आहेत. कृपया एका पानापासून 15–20 सेमी अंतरावरून स्वच्छ फोटो काढा.",
+        tip_1: "प्रभावित पान फ्रेमच्या मध्यभागी सरळ ठेवा.",
+        tip_2: "धूसर फोटो, गडद सावली किंवा दूरून घेतलेले फोटो टाळा.",
+        mod5_kicker: "मॉड्यूल 5 • ऑफलाइन उपाय डेटाबेस",
+        mod5_title: "स्मार्ट उपाय इंजिन",
+        mod5_badge: "सेंद्रिय-प्रथम प्रणाली",
+        tab_organic: "सेंद्रिय (प्रथम)",
+        tab_traditional: "पारंपरिक उपाय",
+        tab_chemical: "रासायनिक (गंभीर)",
+        crops_kicker: "मध्य प्रदेशातील प्रमुख पिके",
+        crops_title: "5 मुख्य पिके • 11 प्रशिक्षित वर्ग",
+        crops_desc: "मध्य प्रदेशातील प्रमुख खरीप व रब्बी पिकांसाठी तयार केलेले, अनावश्यक फोटो रोखण्यासाठी Not_a_Leaf वर्गासह.",
+        crop_soybean: "सोयाबीन",
+        crop_wheat: "गहू",
+        crop_chickpea: "हरभरा",
+        crop_cotton: "कापूस",
+        crop_maize: "मका",
+        hygiene_title: "लीकेज-मुक्त 70 / 15 / 15 डेटासेट पाइपलाइन",
+        hygiene_desc: "विभाजनापूर्वी प्री-ऑगमेंटेड फोल्डर वगळले जातात आणि MD5 हॅशिंगद्वारे डुप्लिकेट फोटो काढले जातात. 15% चाचणी संचात थेट शेतातील फोटोंना प्राधान्य दिले जाते.",
+        specs_kicker: "तांत्रिक तपशील",
+        specs_title: "मॉडेल आर्किटेक्चर आणि मॉड्यूल कॉन्ट्रॅक्ट",
+        road_kicker: "प्लॅटफॉर्म दृष्टीकोन",
+        road_title: "ग्रामीण AI संपूर्ण प्लॅटफॉर्म रोडमॅप",
+        road_desc: "ऑफलाइन कृषी AI, पशुधन आरोग्य, पारंपरिक ज्ञान आणि गाव समस्या तक्रार निवारण एकत्र आणणारे 6 मॉड्यूल.",
+        footer_disclaimer: "महत्त्वाची सूचना: कोणत्याही रासायनिक कीटकनाशकाची किंवा बुरशीनाशकाची मात्रा वापरण्यापूर्वी स्थानिक कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या.",
+        status_healthy: "निरोगी पीक",
+        status_damaged: "रोगग्रस्त",
+        status_low: "कमी विश्वास",
+        status_reject: "पान नाही",
+        gate_pass: "गेट: सत्यापित (≥75%)",
+        gate_warn: "गेट: इशारा (50%–74%)",
+        gate_rej: "गेट: नाकारले (<50% / पान नाही)",
+        kvk_warning: "फक्त >25% पीक बाधित असल्यास आणि सेंद्रिय उपाय अयशस्वी झाल्यासच रासायनिक फवारणी करा. स्थानिक कृषी विज्ञान केंद्राशी (KVK) मात्रा तपासा.",
+        remedy_blocked_msg: "स्पष्ट पानाचा फोटो 50% विश्वास मर्यादा पार करेपर्यंत उपचार शिफारसी सुरक्षितपणे रोखल्या आहेत."
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. MODULE 5 OFFLINE REMEDY DATABASE (11 CLASSES, EN / HI / MR)
+    // -------------------------------------------------------------------------
+    const REMEDY_DB = {
+      Soybean_Rust: {
+        crop: { en: "Soybean", hi: "सोयाबीन", mr: "सोयाबीन" },
+        condition: { en: "Rust (Phakopsora pachyrhizi)", hi: "रस्ट / गेरुआ रोग", mr: "तांबेरा रोग" },
+        meta: { en: "MP Kharif Staple • Fungal Leaf Pustules", hi: "खरीफ फसल • फफूंद जनित रोग", mr: "खरीप पीक • बुरशीजन्य रोग" },
+        status: "damaged",
+        remedies: {
+          organic: {
+            en: [
+              "Remove and destroy heavily rusted lower leaves immediately to slow spore spread.",
+              "Spray Neem Oil (Azadirachtin 1500 ppm) at 3–5 ml per liter of water with mild soap sticker every 7–10 days.",
+              "Apply bio-fungicide Trichoderma viride (5 g/L water) during early morning or late evening."
+            ],
+            hi: [
+              "बीजाणुओं का फैलाव रोकने के लिए अत्यधिक संक्रमित निचली पत्तियों को तुरंत तोड़कर नष्ट करें।",
+              "नीम का तेल (1500 ppm) 3–5 मिली प्रति लीटर पानी में मिलाकर हर 7–10 दिन में छिड़काव करें।",
+              "सुबह या शाम के समय ट्राइकोडर्मा विरिडी (5 ग्राम/लीटर पानी) जैव-फफूंदनाशी का छिड़काव करें।"
+            ],
+            mr: [
+              "रोगप्रसार थांबवण्यासाठी जास्त बाधित खालची पाने तात्काळ काढून नष्ट करा.",
+              "कडुलिंबाचे तेल (1500 ppm) 3–5 मिली प्रति लिटर पाण्यात मिसळून दर 7–10 दिवसांनी फवारा.",
+              "सकाळी किंवा संध्याकाळी ट्रायकोडर्मा व्हिरीडी (5 ग्रॅम/लिटर पाणी) या जैविक बुरशीनाशकाची फवारणी करा."
+            ]
+          },
+          traditional: {
+            en: [
+              "Fermented sour buttermilk (Khatti Chhaach) diluted 1:10 with water as a natural foliar antifungal spray.",
+              "Dashparni Ark (10-leaf herbal extract) diluted at 20–25 ml/L water to boost plant immunity.",
+              "Ensure wider row spacing and avoid overhead irrigation during humid evenings."
+            ],
+            hi: [
+              "10–15 दिन पुरानी खट्टी छाछ को 1:10 के अनुपात में पानी में मिलाकर पत्तियों पर छिड़काव करें।",
+              "पौधों की रोग प्रतिरोधक क्षमता बढ़ाने हेतु दशपर्णी अर्क (20–25 मिली/लीटर पानी) का उपयोग करें।",
+              "खेत में हवा का प्रवाह बनाए रखें और शाम के समय ऊपर से सिंचाई से बचें।"
+            ],
+            mr: [
+              "जुने आंबट ताक 1:10 प्रमाणात पाण्यात मिसळून नैसर्गिक बुरशीनाशक म्हणून फवारा.",
+              "पिकाची प्रतिकारशक्ती वाढवण्यासाठी दशपर्णी अर्क (20–25 मिली/लिटर पाणी) वापरा.",
+              "दोन ओळींत योग्य अंतर ठेवा आणि दमट हवामानात संध्याकाळी पाणी देणे टाळा."
+            ]
+          },
+          chemical: {
+            en: [
+              "Hexaconazole 5% EC (1 ml/L water) or Tebuconazole 25.9% EC (1.25 ml/L) at pod initiation if infection exceeds 25%.",
+              "Alternate fungicide groups to prevent resistance; follow a strict 15-day pre-harvest interval."
+            ],
+            hi: [
+              "यदि 25% से अधिक पत्तियां प्रभावित हों, तो हेक्साकोनाजोल 5% EC (1 मिली/लीटर) या टेबुकोनाजोल 25.9% EC (1.25 मिली/लीटर) का छिड़काव करें।",
+              "प्रतिरोध से बचने के लिए दवा बदलकर उपयोग करें और कटाई से 15 दिन पहले छिड़काव बंद करें।"
+            ],
+            mr: [
+              "25% पेक्षा जास्त प्रादुर्भाव असल्यास हेक्साकोनॅझोल 5% EC (1 मिली/लिटर) किंवा टेब्युकोनॅझोल 25.9% EC (1.25 मिली/लिटर) फवारा.",
+              "बुरशीमध्ये प्रतिकारशक्ती टाळण्यासाठी औषधांचा गट बदला आणि काढणीपूर्वी 15 दिवस फवारणी थांबवा."
+            ]
+          }
+        }
+      },
+
+      Wheat_Healthy: {
+        crop: { en: "Wheat", hi: "गेहूँ", mr: "गहू" },
+        condition: { en: "Healthy Crop", hi: "स्वस्थ फसल", mr: "निरोगी पीक" },
+        meta: { en: "MP Rabi Staple • No Foliar Lesions Detected", hi: "रबी फसल • कोई रोग लक्षण नहीं", mr: "रब्बी पीक • कोणतेही रोगलक्षण नाही" },
+        status: "healthy",
+        remedies: {
+          organic: {
+            en: [
+              "No curative treatment required—leaf chlorophyll and surface uniformity look healthy.",
+              "Apply Jeevamrut (200 L/acre via irrigation water) at CRI and tillering stages to sustain soil microbes.",
+              "Scout lower canopy leaves weekly after winter fog or unseasonal rain."
+            ],
+            hi: [
+              "किसी उपचार की आवश्यकता नहीं है—पत्तियां पूर्णतः स्वस्थ और हरी हैं।",
+              "मिट्टी की उर्वरता हेतु सिंचाई के साथ जीवामृत (200 लीटर/एकड़) का प्रयोग करें।",
+              "सर्दियों के कोहरे या बेमौसम बारिश के बाद साप्ताहिक रूप से निचली पत्तियों की जांच करें।"
+            ],
+            mr: [
+              "कोणत्याही उपचाराची गरज नाही—पानांचा हिरवा रंग व आरोग्य उत्तम आहे.",
+              "जमिनीतील जिवाणूंसाठी पाण्यासोबत जीवामृत (200 लिटर/एकर) द्या.",
+              "थंडीचे धुके किंवा अवकाळी पावसानंतर आठवड्यातून एकदा खालच्या पानांची पाहणी करा."
+            ]
+          },
+          traditional: {
+            en: [
+              "Maintain balanced nitrogen levels; excess urea produces lush soft foliage prone to rust and blight.",
+              "Keep field bunds clear of volunteer grasses that harbor overwintering fungal spores."
+            ],
+            hi: [
+              "नाइट्रोजन (यूरिया) का संतुलित उपयोग करें; अधिक यूरिया से पत्तियां कोमल होकर रोगों को आकर्षित करती हैं।",
+              "खेत की मेड़ों को खरपतवार मुक्त रखें ताकि फफूंद के बीजाणु न पनप सकें।"
+            ],
+            mr: [
+              "युरियाचा संतुलित वापर करा; अतिरिक्त नत्रामुळे पाने मऊ होऊन रोगाचा धोका वाढतो.",
+              "शेतबांधावरील तण स्वच्छ ठेवा जेणेकरून बुरशीचे बीजाणू राहणार नाहीत."
+            ]
+          },
+          chemical: {
+            en: [
+              "Do NOT apply preventive chemical fungicides on a healthy wheat crop—save input costs and protect beneficial soil fungi."
+            ],
+            hi: [
+              "स्वस्थ गेहूँ की फसल पर रासायनिक फफूंदनाशी का छिड़काव न करें—खर्च बचाएं और मित्र सूक्ष्मजीवों की रक्षा करें।"
+            ],
+            mr: [
+              "निरोगी गव्हाच्या पिकावर अनावश्यक रासायनिक बुरशीनाशकांची फवारणी करू नका—खर्च वाचवा आणि मित्र जिवाणू जपा."
+            ]
+          }
+        }
+      },
+
+      Wheat_Leaf_Blight: {
+        crop: { en: "Wheat", hi: "गेहूँ", mr: "गहू" },
+        condition: { en: "Leaf Blight", hi: "पत्ती झुलसा रोग", mr: "पानांवरील करपा" },
+        meta: { en: "MP Rabi Staple • Spot Blotch / Alternaria", hi: "रबी फसल • फफूंद झुलसा संक्रमण", mr: "रब्बी पीक • बुरशीजन्य करपा" },
+        status: "damaged",
+        remedies: {
+          organic: {
+            en: [
+              "Spray Pseudomonas fluorescens (5 g/L water) or Trichoderma harzianum to suppress blight lesions.",
+              "Apply 3% Neem Seed Kernel Extract (NSKE) in cool evening hours to halt spore germination.",
+              "Ensure balanced potash nutrition to strengthen leaf cell walls."
+            ],
+            hi: [
+              "झुलसा रोकने हेतु स्यूडोमोनास फ्लोरोसेंस (5 ग्राम/लीटर पानी) या ट्राइकोडर्मा का छिड़काव करें।",
+              "शाम के समय 3% नीम बीज गिरी अर्क (NSKE) का छिड़काव करें।",
+              "पत्तियों की मजबूती के लिए संतुलित पोटाश पोषण सुनिश्चित करें।"
+            ],
+            mr: [
+              "करपा नियंत्रणासाठी स्युडोमोनास फ्लुरोसन्स (5 ग्रॅम/लिटर पाणी) किंवा ट्रायकोडर्मा फवारा.",
+              "संध्याकाळी 3% निंबोळी अर्काची (NSKE) फवारणी करा.",
+              "पानांची मजबुती वाढवण्यासाठी पालाशयुक्त संतुलित खत द्या."
+            ]
+          },
+          traditional: {
+            en: [
+              "Spray diluted cow urine + sour buttermilk mix (1 L each in 15 L water) as an early foliar tonic.",
+              "Avoid late evening sprinkler irrigation that keeps leaf surfaces wet overnight."
+            ],
+            hi: [
+              "1 लीटर गोमूत्र व 1 लीटर खट्टी छाछ को 15 लीटर पानी में मिलाकर शुरुआती अवस्था में छिड़काव करें।",
+              "देर शाम सिंचाई न करें ताकि पत्तियां रात भर गीली न रहें।"
+            ],
+            mr: [
+              "1 लिटर गोमूत्र व 1 लिटर आंबट ताक 15 लिटर पाण्यात मिसळून सुरुवातीला फवारा.",
+              "उशिरा संध्याकाळी तुषार सिंचन टाळा जेणेकरून पाने रात्रभर ओली राहणार नाहीत."
+            ]
+          },
+          chemical: {
+            en: [
+              "Propiconazole 25% EC (1 ml/L water) or Mancozeb 75% WP (2.5 g/L water) at flag-leaf stage only if severity exceeds 25%."
+            ],
+            hi: [
+              "गंभीर स्थिति (>25% संक्रमण) में प्रोपिकोनाजोल 25% EC (1 मिली/लीटर) या मैंकोज़ेब 75% WP (2.5 ग्राम/लीटर) का छिड़काव करें।"
+            ],
+            mr: [
+              "तीव्र प्रादुर्भाव (>25%) असल्यास प्रोपिकोनॅझोल 25% EC (1 मिली/लिटर) किंवा मॅन्कोझेब 75% WP (2.5 ग्रॅम/लिटर) फवारा."
+            ]
+          }
+        }
+      },
+
+      Chickpea_Fusarium_Wilt: {
+        crop: { en: "Chickpea (Gram)", hi: "चना", mr: "हरभरा" },
+        condition: { en: "Fusarium Wilt", hi: "उकठा (फ्यूजेरियम विल्ट)", mr: "मर रोग (फ्युजॅरियम विल्ट)" },
+        meta: { en: "MP Pulse #1 • Soil-Borne Vascular Fungus", hi: "प्रमुख दलहन • मृदा-जनित फफूंद रोग", mr: "प्रमुख कडधान्य • जमिनीतून पसरणारी बुरशी" },
+        status: "damaged",
+        remedies: {
+          organic: {
+            en: [
+              "Uproot and burn wilted plants carefully without shaking infected root soil onto healthy rows.",
+              "Drench root zones of neighboring plants with Trichoderma viride (5–10 g/L water) mixed with well-rotted FYM.",
+              "For next season, treat seeds with Trichoderma (8–10 g/kg seed) and use wilt-resistant MP varieties (e.g., JG-14, JG-16)."
+            ],
+            hi: [
+              "सूखे हुए पौधों को जड़ सहित सावधानी से उखाड़कर जला दें ताकि संक्रमित मिट्टी स्वस्थ पौधों में न मिले।",
+              "आस-पास के स्वस्थ पौधों की जड़ों के पास ट्राइकोडर्मा विरिडी (5–10 ग्राम/लीटर पानी) की ड्रेचिंग करें।",
+              "अगले सीजन में बुवाई से पहले ट्राइकोडर्मा से बीजोपचार करें और उकठा-रोधी किस्में (JG-14, JG-16) चुनें।"
+            ],
+            mr: [
+              "मर लागलेली झाडे काळजीपूर्वक उपटून नष्ट करा; संक्रमित माती निरोगी ओळीत पसरू देऊ नका.",
+              "शेजारच्या निरोगी झाडांच्या मुळांजवळ ट्रायकोडर्मा व्हिरीडी (5–10 ग्रॅम/लिटर पाणी) आळवणी करा.",
+              "पुढील हंगामात ट्रायकोडर्मा बीजप्रक्रिया करा आणि मर-प्रतिकारक वाण (JG-14, JG-16) वापरा."
+            ]
+          },
+          traditional: {
+            en: [
+              "Practice deep summer ploughing in May–June to solarize soil and destroy resting Fusarium spores.",
+              "Rotate chickpea fields with sorghum, maize, or wheat for 2–3 years; add neem cake (200 kg/acre) to soil."
+            ],
+            hi: [
+              "मई-जून में गहरी गर्मी की जुताई करें ताकि तेज़ धूप से मिट्टी में छिपी फफूंद नष्ट हो सके।",
+              "2–3 साल तक ज्वार, मक्का या गेहूँ के साथ फसल चक्र अपनाएं और खेत में नीम की खली (200 किग्रा/एकड़) मिलाएं।"
+            ],
+            mr: [
+              "मे-जून महिन्यात खोल उन्हाळी नांगरट करा जेणेकरून उन्हात जमिनीतील बुरशी नष्ट होईल.",
+              "ज्वारी, मका किंवा गव्हासोबत 2–3 वर्षे पीक फेरपालट करा आणि जमिनीत निंबोळी पेंड (200 किलो/एकर) मिसळा."
+            ]
+          },
+          chemical: {
+            en: [
+              "Spot-drench surrounding healthy root zones with Carbendazim 50% WP (2 g/L water) only in severe outbreak patches.",
+              "Note: Foliar sprays cannot cure vascular wilt; prevention via seed treatment before sowing is far more effective."
+            ],
+            hi: [
+              "गंभीर प्रकोप वाले हिस्से में ही आस-पास के पौधों की जड़ों में कार्बेन्डाजिम 50% WP (2 ग्राम/लीटर पानी) की ड्रेचिंग करें।",
+              "ध्यान दें: पत्तियों पर छिड़काव उकठा ठीक नहीं करता; बुवाई से पहले बीजोपचार ही सबसे प्रभावी उपाय है।"
+            ],
+            mr: [
+              "तीव्र प्रादुर्भाव असलेल्या भागातच कार्बेन्डाझिम 50% WP (2 ग्रॅम/लिटर पाणी) मुळांजवळ आळवणी करा.",
+              "टीप: पानांवरील फवारणीने मर रोग बरा होत नाही; पेरणीपूर्वीची बीजप्रक्रिया सर्वाधिक प्रभावी आहे."
+            ]
+          }
+        }
+      },
+
+      Cotton_Bacterial_Blight: {
+        crop: { en: "Cotton", hi: "कपास", mr: "कापूस" },
+        condition: { en: "Bacterial Blight", hi: "जीवाणु झुलसा (ब्लैक आर्म)", mr: "जिवाणूजन्य करपा" },
+        meta: { en: "Malwa & Nimar Cash Crop • Angular Leaf Spot", hi: "नकदी फसल • कोणीय पत्ती धब्बा", mr: "नगदी पीक • कोनीय ठिपके" },
+        status: "damaged",
+        remedies: {
+          organic: {
+            en: [
+              "Avoid working in the field when leaves are wet from morning dew or rain to prevent mechanical bacterial spread.",
+              "Spray Pseudomonas fluorescens (10 g/L water) at 10-day intervals during early angular spot symptoms.",
+              "Spray 5% Neem Seed Kernel Extract (NSKE) to keep secondary sucking pests away."
+            ],
+            hi: [
+              "ओस या बारिश में पत्तियां गीली होने पर खेत में कार्य न करें, इससे जीवाणु तेजी से फैलते हैं।",
+              "शुरुआती कोणीय धब्बे दिखने पर स्यूडोमोनास फ्लोरोसेंस (10 ग्राम/लीटर पानी) का 10 दिन के अंतराल पर छिड़काव करें।",
+              "चूसक कीटों से बचाव हेतु 5% नीम बीज अर्क (NSKE) का छिड़काव करें।"
+            ],
+            mr: [
+              "दव किंवा पावसामुळे पाने ओली असताना शेतात काम टाळा, त्यामुळे जिवाणू वेगाने पसरतात.",
+              "सुरुवातीचे कोनीय ठिपके दिसताच स्युडोमोनास फ्लुरोसन्स (10 ग्रॅम/लिटर पाणी) दर 10 दिवसांनी फवारा.",
+              "रसशोषक किडी रोखण्यासाठी 5% निंबोळी अर्काची फवारणी करा."
+            ]
+          },
+          traditional: {
+            en: [
+              "Apply garlic-chili-ginger herbal extract (Agniastra) diluted at 25 ml/L water for natural antibacterial action.",
+              "Collect and compost fallen infected leaves away from cotton plots after harvest."
+            ],
+            hi: [
+              "प्राकृतिक जीवाणुरोधी प्रभाव के लिए लहसुन-मिर्च-अदरक का अग्न्यास्त्र (25 मिली/लीटर पानी) छिड़कें।",
+              "कटाई के बाद गिरी हुई संक्रमित पत्तियों को इकट्ठा कर खेत से दूर नष्ट करें।"
+            ],
+            mr: [
+              "नैसर्गिक जिवाणूनाशक म्हणून लसूण-मिरची-आले अर्क (अग्न्यास्त्र 25 मिली/लिटर पाणी) फवारा.",
+              "काढणीनंतर गळालेली बाधित पाने गोळा करून शेताबाहेर नष्ट करा."
+            ]
+          },
+          chemical: {
+            en: [
+              "Copper Oxychloride 50% WP (2.5 g/L water) only if angular lesions spread to stems or bolls (>25% severity).",
+              "Avoid indiscriminate antibiotic sprays; consult your local KVK advisor before tank-mixing bactericides."
+            ],
+            hi: [
+              "यदि धब्बे तने या टिंडों तक फैलें (>25% प्रकोप), तभी कॉपर ऑक्सीक्लोराइड 50% WP (2.5 ग्राम/लीटर पानी) का छिड़काव करें।",
+              "बिना सलाह एंटीबायोटिक छिड़काव से बचें; स्थानीय KVK से मात्रा सत्यापित करें।"
+            ],
+            mr: [
+              "ठिपके खोड किंवा बोंडांवर पसरल्यास (>25% तीव्रता) कॉपर ऑक्सिक्लोराइड 50% WP (2.5 ग्रॅम/लिटर पाणी) फवारा.",
+              "अनावश्यक अँटिबायोटिक वापर टाळा; स्थानिक KVK तज्ज्ञांचा सल्ला घ्या."
+            ]
+          }
+        }
+      },
+
+      Maize_Common_Rust: {
+        crop: { en: "Maize", hi: "मक्का", mr: "मका" },
+        condition: { en: "Common Rust", hi: "सामान्य रस्ट (गेरुआ)", mr: "तांबेरा रोग" },
+        meta: { en: "MP Kharif Grain • Brick-Red Leaf Pustules", hi: "खरीफ फसल • ईंट-लाल फफोले", mr: "खरीप पीक • विटकरी रंगाचे ठिपके" },
+        status: "damaged",
+        remedies: {
+          organic: {
+            en: [
+              "Spray Neem Oil (3 ml/L) mixed with Trichoderma viride (5 g/L) at first sign of brick-red pustules.",
+              "Remove severely rusted lower leaves near soil level to improve airflow between rows."
+            ],
+            hi: [
+              "ईंट जैसे लाल धब्बे दिखते ही नीम का तेल (3 मिली/लीटर) व ट्राइकोडर्मा (5 ग्राम/लीटर) का छिड़काव करें।",
+              "हवा का संचार बढ़ाने के लिए नीचे की अधिक संक्रमित पत्तियां हटा दें।"
+            ],
+            mr: [
+              "विटकरी रंगाचे ठिपके दिसताच कडुलिंब तेल (3 मिली/लिटर) व ट्रायकोडर्मा (5 ग्रॅम/लिटर) फवारा.",
+              "हवा खेळती राहण्यासाठी खालील जास्त बाधित पाने काढून टाका."
+            ]
+          },
+          traditional: {
+            en: [
+              "Use sour buttermilk foliar spray (1:10 dilution) early morning before sunlight intensifies.",
+              "Prefer early-sown resistant hybrids and avoid planting late-season maize next to mature infected fields."
+            ],
+            hi: [
+              "तेज धूप से पहले सुबह के समय खट्टी छाछ (1:10 अनुपात) का छिड़काव करें।",
+              "समय पर बुवाई करें और पुरानी संक्रमित फसल के पास देर से मक्का बोने से बचें।"
+            ],
+            mr: [
+              "सकाळी कोवळ्या उन्हात आंबट ताकाची (1:10 प्रमाण) फवारणी करा.",
+              "वेळेवर पेरणी करा आणि जुन्या बाधित शेताशेजारी उशिरा मका लावणे टाळा."
+            ]
+          },
+          chemical: {
+            en: [
+              "Mancozeb 75% WP (2 g/L water) or Azoxystrobin 23% SC (1 ml/L) only if upper ear leaves are severely affected."
+            ],
+            hi: [
+              "यदि भुट्टे के पास की ऊपरी पत्तियां गंभीर रूप से प्रभावित हों, तभी मैंकोज़ेब 75% WP (2 ग्राम/लीटर) का छिड़काव करें।"
+            ],
+            mr: [
+              "कणसाजवळील वरची पाने मोठ्या प्रमाणात बाधित झाल्यास मॅन्कोझेब 75% WP (2 ग्रॅम/लिटर) फवारा."
+            ]
+          }
+        }
+      },
+
+      // Additional Healthy Classes sharing preventive care templates
+      Soybean_Healthy: null,
+      Chickpea_Healthy: null,
+      Cotton_Healthy: null,
+      Maize_Healthy: null,
+
+      Not_a_Leaf: {
+        crop: { en: "Non-Crop Image", hi: "अमान्य फोटो", mr: "अवैध फोटो" },
+        condition: { en: "Not a Crop Leaf", hi: "फसल की पत्ती नहीं", mr: "पिकाचे पान नाही" },
+        meta: { en: "Rejection Guardrail Class (Class #11)", hi: "अस्वीकृति सुरक्षा वर्ग (वर्ग #11)", mr: "नकार सुरक्षा वर्ग (वर्ग #11)" },
+        status: "reject",
+        remedies: null
+      }
+    };
+
+    // Fill healthy crop variants cleanly from Wheat_Healthy preventive template
+    [
+      ["Soybean_Healthy", { en: "Soybean", hi: "सोयाबीन", mr: "सोयाबीन" }],
+      ["Chickpea_Healthy", { en: "Chickpea (Gram)", hi: "चना", mr: "हरभरा" }],
+      ["Cotton_Healthy", { en: "Cotton", hi: "कपास", mr: "कापूस" }],
+      ["Maize_Healthy", { en: "Maize", hi: "मक्का", mr: "मका" }]
+    ].forEach(([key, cropNames]) => {
+      REMEDY_DB[key] = {
+        ...REMEDY_DB.Wheat_Healthy,
+        crop: cropNames,
+        meta: { en: "Healthy Foliage • No Disease Lesions Detected", hi: "स्वस्थ पत्तियां • कोई रोग लक्षण नहीं", mr: "निरोगी पाने • कोणतेही रोगलक्षण नाही" }
+      };
+    });
+
+    // -------------------------------------------------------------------------
+    // 3. FIVE QUICK-TEST SAMPLES WITH CUSTOM INLINE SVG ILLUSTRATIONS
+    // -------------------------------------------------------------------------
+    const SAMPLES = [
+      {
+        id: "soybean_rust",
+        class_id: "Soybean_Rust",
+        calibrated_conf: 0.89,
+        raw_conf: 0.97,
+        label: { en: "Soybean — Rust", hi: "सोयाबीन — रस्ट रोग", mr: "सोयाबीन — तांबेरा" },
+        tag: { en: "89% • Pass Gate", hi: "89% • सत्यापित", mr: "89% • सत्यापित" },
+        tagClass: "bg-alert-soft text-alert-dark",
+        svg: `
+          <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgSoy" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E7EFE5"/>
+                <stop offset="100%" stop-color="#D5E3D2"/>
+              </linearGradient>
+              <linearGradient id="leafSoy" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#528A42"/>
+                <stop offset="65%" stop-color="#6B943D"/>
+                <stop offset="100%" stop-color="#8B963B"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="220" fill="url(#bgSoy)"/>
+            <!-- Soft soil bokeh circles -->
+            <circle cx="48" cy="180" r="36" fill="#A68A64" opacity="0.16"/>
+            <circle cx="275" cy="42" r="44" fill="#2D6A4F" opacity="0.10"/>
+            <!-- Stem -->
+            <path d="M160 212 C160 185, 160 165, 160 142" stroke="#466D35" stroke-width="5" stroke-linecap="round"/>
+            <!-- Trifoliate Soybean Leaf (Main Leaflet) -->
+            <path d="M160 150 C105 135, 92 62, 160 22 C228 62, 215 135, 160 150 Z" fill="url(#leafSoy)" stroke="#3B5F2E" stroke-width="2"/>
+            <!-- Side Leaflets -->
+            <path d="M150 154 C105 170, 56 142, 62 104 C98 102, 134 124, 150 154 Z" fill="#5D8C40" stroke="#3B5F2E" stroke-width="1.8" opacity="0.95"/>
+            <path d="M170 154 C215 170, 264 142, 258 104 C222 102, 186 124, 170 154 Z" fill="#5D8C40" stroke="#3B5F2E" stroke-width="1.8" opacity="0.95"/>
+            <!-- Leaf Veins -->
+            <path d="M160 148 L160 32 M160 118 L130 96 M160 95 L192 75 M160 72 L136 56 M160 124 L188 108" stroke="#A7C97E" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+            <!-- Rust Pustules (Reddish-Brown Clusters + Yellow Halos) -->
+            <g opacity="0.92">
+              <circle cx="142" cy="76" r="8" fill="#EAB308" opacity="0.45"/><circle cx="142" cy="76" r="3.8" fill="#8C3B17"/>
+              <circle cx="176" cy="88" r="10" fill="#EAB308" opacity="0.45"/><circle cx="176" cy="88" r="4.5" fill="#7C2D12"/>
+              <circle cx="152" cy="108" r="9" fill="#EAB308" opacity="0.4"/><circle cx="152" cy="108" r="3.6" fill="#9A3412"/>
+              <circle cx="182" cy="116" r="7" fill="#EAB308" opacity="0.45"/><circle cx="182" cy="116" r="3.2" fill="#8C3B17"/>
+              <circle cx="132" cy="112" r="6" fill="#EAB308" opacity="0.4"/><circle cx="132" cy="112" r="2.8" fill="#7C2D12"/>
+              <circle cx="166" cy="60" r="6.5" fill="#EAB308" opacity="0.45"/><circle cx="166" cy="60" r="3" fill="#9A3412"/>
+              <circle cx="104" cy="130" r="6" fill="#EAB308" opacity="0.4"/><circle cx="104" cy="130" r="2.8" fill="#7C2D12"/>
+              <circle cx="218" cy="132" r="7" fill="#EAB308" opacity="0.4"/><circle cx="218" cy="132" r="3.1" fill="#8C3B17"/>
+              <circle cx="148" cy="88" r="2.2" fill="#7C2D12"/><circle cx="170" cy="102" r="2.5" fill="#7C2D12"/>
+            </g>
+          </svg>`
+      },
+      {
+        id: "wheat_healthy",
+        class_id: "Wheat_Healthy",
+        calibrated_conf: 0.93,
+        raw_conf: 0.98,
+        label: { en: "Wheat — Healthy", hi: "गेहूँ — स्वस्थ फसल", mr: "गहू — निरोगी पीक" },
+        tag: { en: "93% • Healthy", hi: "93% • स्वस्थ", mr: "93% • निरोगी" },
+        tagClass: "bg-forest-soft text-forest",
+        svg: `
+          <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgWheat" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E6F4EA"/>
+                <stop offset="100%" stop-color="#CFE7D7"/>
+              </linearGradient>
+              <linearGradient id="blade1" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1B4332"/>
+                <stop offset="55%" stop-color="#2D6A4F"/>
+                <stop offset="100%" stop-color="#52B788"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="220" fill="url(#bgWheat)"/>
+            <circle cx="265" cy="40" r="38" fill="#FDE68A" opacity="0.45"/>
+            <!-- Lush Healthy Wheat Blades -->
+            <path d="M128 220 C122 150, 92 88, 52 38 C92 66, 134 128, 152 220 Z" fill="#40916C"/>
+            <path d="M188 220 C196 155, 224 94, 268 44 C232 76, 198 134, 174 220 Z" fill="#40916C"/>
+            <!-- Main Foreground Wheat Flag Leaf -->
+            <path d="M150 220 C145 140, 156 64, 194 18 C184 74, 176 146, 174 220 Z" fill="url(#blade1)"/>
+            <path d="M161 218 C158 148, 166 84, 189 28" stroke="#B7E4C7" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+            <!-- Fresh Dewdrops -->
+            <circle cx="164" cy="96" r="3.2" fill="#FFFFFF" opacity="0.85"/>
+            <circle cx="168" cy="144" r="2.4" fill="#FFFFFF" opacity="0.75"/>
+            <circle cx="102" cy="108" r="2.6" fill="#FFFFFF" opacity="0.7"/>
+          </svg>`
+      },
+      {
+        id: "chickpea_wilt",
+        class_id: "Chickpea_Fusarium_Wilt",
+        calibrated_conf: 0.84,
+        raw_conf: 0.95,
+        label: { en: "Chickpea — Fusarium Wilt", hi: "चना — उकठा रोग", mr: "हरभरा — मर रोग" },
+        tag: { en: "84% • Pass Gate", hi: "84% • सत्यापित", mr: "84% • सत्यापित" },
+        tagClass: "bg-alert-soft text-alert-dark",
+        svg: `
+          <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgGram" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F2EFE7"/>
+                <stop offset="100%" stop-color="#E5DEC9"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="220" fill="url(#bgGram)"/>
+            <!-- Drooping Chickpea Stem (Vascular Wilt) -->
+            <path d="M148 210 C148 160, 154 108, 194 64" stroke="#6E7A38" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M156 154 C122 140, 98 152, 82 174" stroke="#857B3B" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M164 116 C198 112, 224 128, 240 156" stroke="#8E7936" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Compound Pinnate Leaflets: Lower yellowing & wilting, upper pale green -->
+            <g>
+              <ellipse cx="176" cy="82" rx="11" ry="6" transform="rotate(-25 176 82)" fill="#739344"/>
+              <ellipse cx="198" cy="64" rx="11" ry="6" transform="rotate(15 198 64)" fill="#A3A847"/>
+              <ellipse cx="152" cy="96" rx="11" ry="6" transform="rotate(-40 152 96)" fill="#899C43"/>
+              <!-- Drooping Yellowed / Wilted Leaflets -->
+              <ellipse cx="122" cy="146" rx="12" ry="6.5" transform="rotate(30 122 146)" fill="#CA9A36"/>
+              <ellipse cx="102" cy="158" rx="12" ry="6" transform="rotate(55 102 158)" fill="#B47B2B"/>
+              <ellipse cx="86" cy="176" rx="11" ry="5.5" transform="rotate(75 86 176)" fill="#9A5E24"/>
+              <ellipse cx="196" cy="122" rx="12" ry="6.5" transform="rotate(28 196 122)" fill="#C9A23C"/>
+              <ellipse cx="218" cy="136" rx="12" ry="6" transform="rotate(48 218 136)" fill="#B57B2A"/>
+              <ellipse cx="236" cy="158" rx="11" ry="5.5" transform="rotate(68 236 158)" fill="#965A22"/>
+              <ellipse cx="156" cy="134" rx="11" ry="6" transform="rotate(20 156 134)" fill="#B89B3B"/>
+            </g>
+          </svg>`
+      },
+      {
+        id: "cotton_blight_low",
+        class_id: "Cotton_Bacterial_Blight",
+        calibrated_conf: 0.64,
+        raw_conf: 0.78,
+        top2: [
+          { class_id: "Cotton_Bacterial_Blight", prob: 0.64 },
+          { class_id: "Cotton_Healthy", prob: 0.26 }
+        ],
+        label: { en: "Cotton — Bacterial Blight", hi: "कपास — जीवाणु झुलसा", mr: "कापूस — जिवाणू करपा" },
+        tag: { en: "64% • Warning Gate", hi: "64% • कम विश्वास", mr: "64% • इशारा गेट" },
+        tagClass: "bg-wheat-soft text-wheat-dark",
+        svg: `
+          <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgCot" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#DCE4DC"/>
+                <stop offset="100%" stop-color="#C7D3C9"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="220" fill="url(#bgCot)"/>
+            <!-- Harsh Shadow Band simulating poor field lighting -->
+            <polygon points="0,0 160,0 90,220 0,220" fill="#1E293B" opacity="0.16"/>
+            <!-- Broad 3-Lobed Palmate Cotton Leaf -->
+            <path d="M160 185 L160 214" stroke="#3F6235" stroke-width="5" stroke-linecap="round"/>
+            <path d="M160 188 C118 182, 74 152, 64 114 C94 116, 114 106, 112 88 C118 56, 144 30, 160 22 C176 30, 202 56, 208 88 C206 106, 226 116, 256 114 C246 152, 202 182, 160 188 Z"
+              fill="#4E8343" stroke="#2F5428" stroke-width="2"/>
+            <!-- Veins -->
+            <path d="M160 185 L160 34 M160 168 L84 122 M160 168 L236 122" stroke="#99C28E" stroke-width="1.8" opacity="0.7"/>
+            <!-- Angular Water-Soaked Dark Blight Spots -->
+            <polygon points="168,88 186,84 190,100 172,104" fill="#3B2314" opacity="0.88"/>
+            <polygon points="122,126 138,120 144,136 126,140" fill="#4A2B18" opacity="0.82"/>
+            <polygon points="186,128 202,124 206,138 190,142" fill="#3B2314" opacity="0.80"/>
+            <polygon points="148,66 158,64 160,76 149,78" fill="#52301B" opacity="0.75"/>
+          </svg>`
+      },
+      {
+        id: "not_a_leaf",
+        class_id: "Not_a_Leaf",
+        calibrated_conf: 0.11, // Max crop class probability is 11%; Not_a_Leaf is 86%
+        not_a_leaf_conf: 0.86,
+        raw_conf: 0.91,
+        label: { en: "Blurry Soil / Non-Leaf Photo", hi: "धुंधली मिट्टी / गैर-पत्ती", mr: "धूसर माती / पान नाही" },
+        tag: { en: "86% Not_a_Leaf • Reject", hi: "86% अस्वीकृत", mr: "86% नाकारले" },
+        tagClass: "bg-slate-200 text-slate-700",
+        svg: `
+          <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="soilGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8B6F52"/>
+                <stop offset="50%" stop-color="#765B41"/>
+                <stop offset="100%" stop-color="#5E4733"/>
+              </linearGradient>
+              <filter id="blurSoil">
+                <feGaussianBlur stdDeviation="2.2"/>
+              </filter>
+            </defs>
+            <rect width="320" height="220" fill="url(#soilGrad)"/>
+            <!-- Blurry Soil Clods & Pebbles -->
+            <g filter="url(#blurSoil)">
+              <ellipse cx="64" cy="58" rx="34" ry="20" fill="#A18466" opacity="0.7"/>
+              <ellipse cx="198" cy="48" rx="46" ry="24" fill="#634B35" opacity="0.8"/>
+              <ellipse cx="268" cy="148" rx="38" ry="26" fill="#9A7E62" opacity="0.7"/>
+              <ellipse cx="118" cy="156" rx="52" ry="28" fill="#57402D" opacity="0.85"/>
+              <circle cx="154" cy="96" r="14" fill="#B6A38E" opacity="0.75"/>
+              <circle cx="234" cy="98" r="10" fill="#C4B5A3" opacity="0.65"/>
+              <circle cx="72" cy="128" r="11" fill="#AD9880" opacity="0.7"/>
+              <path d="M30 198 Q120 175 290 202" stroke="#4A3525" stroke-width="10" fill="none" opacity="0.5"/>
+            </g>
+            <!-- Subtle Focus Reticle -->
+            <rect x="96" y="54" width="128" height="112" rx="14" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.55"/>
+          </svg>`
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 4. APPLICATION STATE
+    // -------------------------------------------------------------------------
+    let currentLang = "en";
+    let currentMode = "demo"; // 'demo' | 'api'
+    let currentRemedyTab = "organic"; // 'organic' | 'traditional' | 'chemical'
+    let showRawConfidence = false;
+    let activeResult = null;
+    let activeSampleId = "soybean_rust";
+    let lastUploadedFile = null;
+    let isSpeaking = false;
+
+    // -------------------------------------------------------------------------
+    // 5. INITIALIZATION
+    // -------------------------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSampleCards();
+      setupDragAndDrop();
+      selectSample("soybean_rust", false); // Load first sample immediately without blocking delay
+    });
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      menu.classList.toggle("hidden");
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. LANGUAGE SWITCHER (EN / HI / MR)
+    // -------------------------------------------------------------------------
+    function setLanguage(lang) {
+      currentLang = lang;
+      stopVoiceReadout();
+
+      // Update active button states
+      ["en", "hi", "mr"].forEach((code) => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (code === lang) {
+          btn.className = "px-2.5 py-1 text-xs font-semibold rounded-lg transition-all bg-forest text-white";
+        } else {
+          btn.className = "px-2.5 py-1 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-forest";
+        }
+      });
+
+      // Translate static elements
+      const dict = UI_STRINGS[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      // Re-render dynamic sample labels and active diagnosis panel
+      renderSampleCards();
+      if (activeResult) {
+        renderDiagnosis(activeResult);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. MODE TOGGLE (DEMO vs LOCAL API)
+    // -------------------------------------------------------------------------
+    function setInferenceMode(mode) {
+      currentMode = mode;
+      const demoBtn = document.getElementById("mode-demo-btn");
+      const apiBtn = document.getElementById("mode-api-btn");
+      const apiBar = document.getElementById("api-config-bar");
+      const apiStatus = document.getElementById("api-status-banner");
+
+      if (mode === "demo") {
+        demoBtn.className = "px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-forest text-white";
+        apiBtn.className = "px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-forest";
+        apiBar.classList.add("hidden");
+        apiStatus.classList.add("hidden");
+      } else {
+        apiBtn.className = "px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-forest text-white";
+        demoBtn.className = "px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-forest";
+        apiBar.classList.remove("hidden");
+        document.getElementById("simulated-upload-banner").classList.add("hidden");
+
+        // If user already uploaded a file, let them know or auto-run
+        if (lastUploadedFile) {
+          runLocalApiInference(lastUploadedFile);
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. RENDER 5 SAMPLE CARDS & SAMPLE SELECTION
+    // -------------------------------------------------------------------------
+    function renderSampleCards() {
+      const container = document.getElementById("sample-cards-grid");
+      container.innerHTML = SAMPLES.map((s) => {
+        const isActive = s.id === activeSampleId;
+        const borderCls = isActive
+          ? "border-forest ring-2 ring-forest/15 bg-forest-soft/30"
+          : "border-slate-200 hover:border-forest-mid/50 bg-white";
+
+        return `
+          <button type="button" onclick="selectSample('${s.id}', true)"
+            class="w-full flex items-center gap-3 p-2.5 rounded-xl border text-left transition-all ${borderCls}">
+            <div class="w-16 h-12 rounded-lg overflow-hidden shrink-0 border border-slate-200/80 bg-slate-100">
+              ${s.svg}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-slate-800 truncate">${s.label[currentLang]}</div>
+              <div class="mt-1 flex items-center gap-1.5">
+                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${s.tagClass}">
+                  ${s.tag[currentLang]}
+                </span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    async function selectSample(sampleId, animate = true) {
+      const sample = SAMPLES.find((s) => s.id === sampleId);
+      if (!sample) return;
+
+      activeSampleId = sampleId;
+      lastUploadedFile = null;
+      stopVoiceReadout();
+      renderSampleCards();
+
+      // Show SVG inside preview frame
+      const svgHolder = document.getElementById("preview-svg-holder");
+      const imgHolder = document.getElementById("preview-img-holder");
+      svgHolder.innerHTML = sample.svg;
+      svgHolder.classList.remove("hidden");
+      imgHolder.classList.add("hidden");
+
+      document.getElementById("input-source-pill").textContent = "Field Sample";
+      document.getElementById("simulated-upload-banner").classList.add("hidden");
+      document.getElementById("api-status-banner").classList.add("hidden");
+
+      if (animate) {
+        await runScanAnimation();
+      }
+
+      const resultPayload = {
+        class_id: sample.class_id,
+        calibrated_conf: sample.calibrated_conf,
+        not_a_leaf_conf: sample.not_a_leaf_conf || null,
+        raw_conf: sample.raw_conf,
+        top2: sample.top2 || null,
+        isCustomSimulated: false
+      };
+      activeResult = resultPayload;
+      renderDiagnosis(resultPayload);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. DRAG & DROP + FILE UPLOAD + CLIENT-SIDE PIXEL HEURISTIC / LOCAL API
+    // -------------------------------------------------------------------------
+    function setupDragAndDrop() {
+      const dropZone = document.getElementById("drop-zone");
+      ["dragenter", "dragover"].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.add("drop-active");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove("drop-active");
+        });
+      });
+      dropZone.addEventListener("drop", (e) => {
+        const files = e.dataTransfer?.files;
+        if (files && files.length > 0) {
+          processUploadedFile(files[0]);
+        }
+      });
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files?.[0];
+      if (file) {
+        processUploadedFile(file);
+        event.target.value = "";
+      }
+    }
+
+    function processUploadedFile(file) {
+      if (!file.type.startsWith("image/")) {
+        showApiStatus("error", "Please select a valid image file (JPG, PNG, or WEBP).");
+        return;
+      }
+
+      activeSampleId = null;
+      lastUploadedFile = file;
+      stopVoiceReadout();
+      renderSampleCards();
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const imgHolder = document.getElementById("preview-img-holder");
+        const svgHolder = document.getElementById("preview-svg-holder");
+        imgHolder.src = e.target.result;
+        imgHolder.classList.remove("hidden");
+        svgHolder.classList.add("hidden");
+        document.getElementById("input-source-pill").textContent = file.name.slice(0, 22);
+
+        if (currentMode === "api") {
+          await runLocalApiInference(file);
+        } else {
+          await runScanAnimation();
+          const heuristicResult = await analyzeImageHeuristic(e.target.result);
+          activeResult = heuristicResult;
+          document.getElementById("simulated-upload-banner").classList.remove("hidden");
+          renderDiagnosis(heuristicResult);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Client-side Canvas RGB/HSV pixel heuristic for Demo Mode uploads
+    function analyzeImageHeuristic(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.getElementById("heuristic-canvas");
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0, 128, 128);
+            const data = ctx.getImageData(0, 0, 128, 128).data;
+
+            let total = 128 * 128;
+            let greenPx = 0;
+            let yellowRustPx = 0;
+            let darkLesionPx = 0;
+
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i], g = data[i + 1], b = data[i + 2];
+              // Healthy green foliage check
+              if (g > r * 1.08 && g > b * 1.12 && g > 45) {
+                greenPx++;
+              }
+              // Yellow / chlorosis / rust-orange check
+              else if (r > 110 && g > 75 && b < 95 && r >= g * 0.92) {
+                yellowRustPx++;
+              }
+              // Dark brown / necrotic blight spot check
+              else if (r > 55 && r < 140 && g > 30 && g < 105 && b < 65 && r > g && g > b) {
+                darkLesionPx++;
+              }
+            }
+
+            const greenRatio = greenPx / total;
+            const yellowRatio = yellowRustPx / total;
+            const darkRatio = darkLesionPx / total;
+            const plantRatio = greenRatio + yellowRatio;
+
+            let result;
+            if (plantRatio < 0.14) {
+              // Almost no leaf pigments -> Not_a_Leaf
+              result = {
+                class_id: "Not_a_Leaf",
+                calibrated_conf: 0.14,
+                not_a_leaf_conf: 0.84,
+                raw_conf: 0.90,
+                isCustomSimulated: true
+              };
+            } else if (greenRatio >= 0.42 && yellowRatio < 0.12 && darkRatio < 0.08) {
+              // Strong healthy green foliage
+              result = {
+                class_id: "Wheat_Healthy",
+                calibrated_conf: 0.91,
+                raw_conf: 0.97,
+                isCustomSimulated: true
+              };
+            } else if (yellowRatio >= 0.22 && darkRatio < 0.12) {
+              // Prominent yellowing/wilting
+              result = {
+                class_id: "Chickpea_Fusarium_Wilt",
+                calibrated_conf: 0.83,
+                raw_conf: 0.93,
+                isCustomSimulated: true
+              };
+            } else if (darkRatio >= 0.12 && greenRatio >= 0.18) {
+              // Distinct dark spots on green leaf
+              result = {
+                class_id: "Soybean_Rust",
+                calibrated_conf: 0.86,
+                raw_conf: 0.95,
+                isCustomSimulated: true
+              };
+            } else if (greenRatio >= 0.16) {
+              // Ambiguous lighting / mixed lesions -> Low confidence gate
+              result = {
+                class_id: "Cotton_Bacterial_Blight",
+                calibrated_conf: 0.66,
+                raw_conf: 0.79,
+                top2: [
+                  { class_id: "Cotton_Bacterial_Blight", prob: 0.66 },
+                  { class_id: "Maize_Common_Rust", prob: 0.21 }
+                ],
+                isCustomSimulated: true
+              };
+            } else {
+              result = {
+                class_id: "Maize_Common_Rust",
+                calibrated_conf: 0.79,
+                raw_conf: 0.90,
+                isCustomSimulated: true
+              };
+            }
+            resolve(result);
+          } catch (err) {
+            resolve({
+              class_id: "Soybean_Rust",
+              calibrated_conf: 0.82,
+              raw_conf: 0.92,
+              isCustomSimulated: true
+            });
+          }
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    // Real Local TFLite Backend Fetch (Local API Mode)
+    async function runLocalApiInference(file) {
+      const endpoint = document.getElementById("api-endpoint-input").value.trim();
+      document.getElementById("simulated-upload-banner").classList.add("hidden");
+
+      if (!endpoint) {
+        showApiStatus("error", "Please enter a valid local API URL (e.g., http://localhost:8000/predict).");
+        return;
+      }
+
+      const overlay = document.getElementById("scan-overlay");
+      document.getElementById("scan-step-text").textContent = `Sending image to ${endpoint}...`;
+      overlay.classList.remove("hidden");
+
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          body: formData,
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) {
+          throw new Error(`Server responded with HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        const classId = data.class_id && REMEDY_DB[data.class_id] ? data.class_id : "Not_a_Leaf";
+        const conf = typeof data.confidence === "number" ? Math.max(0, Math.min(1, data.confidence)) : 0.0;
+
+        overlay.classList.add("hidden");
+        showApiStatus("success", `Connected to local TFLite backend — received live prediction (${classId}).`);
+
+        activeResult = {
+          class_id: classId,
+          calibrated_conf: classId === "Not_a_Leaf" ? 0.12 : conf,
+          not_a_leaf_conf: classId === "Not_a_Leaf" ? conf : null,
+          raw_conf: typeof data.raw_confidence === "number" ? data.raw_confidence : Math.min(0.99, conf + 0.07),
+          top2: Array.isArray(data.top2) ? data.top2 : null,
+          isCustomSimulated: false
+        };
+        renderDiagnosis(activeResult);
+      } catch (err) {
+        overlay.classList.add("hidden");
+        showApiStatus(
+          "error",
+          `Could not reach ${endpoint} (${err.name === "AbortError" ? "request timed out" : "server offline or CORS blocked"}). Start your local Python FastAPI/Flask TFLite server with CORS enabled, or switch back to Demo Mode.`
+        );
+      }
+    }
+
+    function showApiStatus(type, message) {
+      const el = document.getElementById("api-status-banner");
+      el.classList.remove("hidden", "bg-alert-soft", "text-alert-dark", "bg-forest-soft", "text-forest");
+      if (type === "error") {
+        el.classList.add("bg-alert-soft", "text-alert-dark");
+      } else {
+        el.classList.add("bg-forest-soft", "text-forest");
+      }
+      el.textContent = message;
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. ANIMATED 4-STAGE SCAN PROGRESS
+    // -------------------------------------------------------------------------
+    function runScanAnimation() {
+      return new Promise((resolve) => {
+        const steps = [
+          "1/4 Resizing to 224×224 RGB...",
+          "2/4 MobileNetV3-Large FP16 Inference...",
+          "3/4 Applying Temperature Scaling (T=1.42)...",
+          "4/4 Evaluating 3-Tier Confidence Gate..."
+        ];
+        const overlay = document.getElementById("scan-overlay");
+        const stepText = document.getElementById("scan-step-text");
+        overlay.classList.remove("hidden");
+
+        let idx = 0;
+        const advance = () => {
+          stepText.textContent = steps[idx];
+          for (let i = 0; i < 4; i++) {
+            const dot = document.getElementById(`step-dot-${i}`);
+            dot.className = i <= idx
+              ? "w-6 h-1.5 rounded-full bg-emerald-400 transition-all"
+              : "w-6 h-1.5 rounded-full bg-white/25 transition-all";
+          }
+          idx++;
+          if (idx < steps.length) {
+            setTimeout(advance, 260);
+          } else {
+            setTimeout(() => {
+              overlay.classList.add("hidden");
+              resolve();
+            }, 260);
+          }
+        };
+        advance();
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. RENDER DIAGNOSIS, 3-TIER CONFIDENCE GATE & MODULE 5 REMEDIES
+    // -------------------------------------------------------------------------
+    function renderDiagnosis(result) {
+      const dict = UI_STRINGS[currentLang];
+      const entry = REMEDY_DB[result.class_id] || REMEDY_DB.Not_a_Leaf;
+      const isReject = result.class_id === "Not_a_Leaf" || result.calibrated_conf < 0.50;
+      const isWarn = !isReject && result.calibrated_conf < 0.75;
+      const isHealthy = !isReject && !isWarn && entry.status === "healthy";
+
+      // Title & Class ID
+      document.getElementById("diag-class-id").textContent = result.class_id;
+      document.getElementById("diag-title").textContent = `${entry.crop[currentLang]} — ${entry.condition[currentLang]}`;
+      document.getElementById("diag-subtitle").textContent = entry.meta[currentLang];
+
+      // Status Badge & Gate Badge
+      const statusBadge = document.getElementById("diag-status-badge");
+      const gateBadge = document.getElementById("diag-gate-badge");
+      const barFill = document.getElementById("conf-bar-fill");
+
+      if (isReject) {
+        statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-800";
+        statusBadge.textContent = `✕ ${dict.status_reject}`;
+        gateBadge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-alert-soft text-alert-dark";
+        gateBadge.textContent = dict.gate_rej;
+        barFill.className = "h-full rounded-full bg-alert transition-all duration-700 ease-out";
+      } else if (isWarn) {
+        statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-wheat-soft text-wheat-dark";
+        statusBadge.textContent = `▲ ${dict.status_low}`;
+        gateBadge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-wheat-soft text-wheat-dark";
+        gateBadge.textContent = dict.gate_warn;
+        barFill.className = "h-full rounded-full bg-wheat transition-all duration-700 ease-out";
+      } else if (isHealthy) {
+        statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-forest-soft text-forest";
+        statusBadge.textContent = `✓ ${dict.status_healthy}`;
+        gateBadge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-forest-soft text-forest";
+        gateBadge.textContent = dict.gate_pass;
+        barFill.className = "h-full rounded-full bg-forest-mid transition-all duration-700 ease-out";
+      } else {
+        statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-alert-soft text-alert-dark";
+        statusBadge.textContent = `● ${dict.status_damaged}`;
+        gateBadge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-forest-soft text-forest";
+        gateBadge.textContent = dict.gate_pass;
+        barFill.className = "h-full rounded-full bg-forest-mid transition-all duration-700 ease-out";
+      }
+
+      // Confidence Bar & Raw/Calibrated Display
+      updateConfidenceDisplay(result);
+
+      // Gate Boxes
+      const warnBox = document.getElementById("warning-gate-box");
+      const rejectBox = document.getElementById("reject-gate-box");
+
+      warnBox.classList.toggle("hidden", !isWarn);
+      rejectBox.classList.toggle("hidden", !isReject);
+
+      if (isWarn) {
+        const top2 = result.top2 || [
+          { class_id: result.class_id, prob: result.calibrated_conf },
+          { class_id: "Cotton_Healthy", prob: Math.max(0.05, +(0.90 - result.calibrated_conf).toFixed(2)) }
+        ];
+        document.getElementById("top2-list").innerHTML = top2.map((c, idx) => {
+          const itemEntry = REMEDY_DB[c.class_id];
+          const displayName = itemEntry ? `${itemEntry.crop[currentLang]} — ${itemEntry.condition[currentLang]}` : c.class_id;
+          return `
+            <div class="bg-white/90 border border-wheat/25 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold text-wheat-dark uppercase">Candidate #${idx + 1}</span>
+                <div class="text-xs font-bold text-slate-800 truncate">${displayName}</div>
+              </div>
+              <span class="text-xs font-extrabold text-wheat-dark shrink-0">${Math.round(c.prob * 100)}%</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render Module 5 Remedy Tabs & Update Live JSON Contract
+      renderRemedyContent(result, isReject);
+      updateJsonContractPreview(result, isReject, isWarn, isHealthy);
+    }
+
+    function updateConfidenceDisplay(result) {
+      const displayProb = showRawConfidence ? result.raw_conf : result.calibrated_conf;
+      const pct = Math.round(displayProb * 100);
+      const rawPct = Math.round(result.raw_conf * 100);
+      const calPct = Math.round(result.calibrated_conf * 100);
+
+      document.getElementById("conf-bar-fill").style.width = `${Math.max(4, pct)}%`;
+
+      if (result.class_id === "Not_a_Leaf" && !showRawConfidence) {
+        const rejPct = Math.round((result.not_a_leaf_conf || 0.86) * 100);
+        document.getElementById("conf-value-text").textContent = `${calPct}% crop (${rejPct}% non-leaf)`;
+      } else {
+        document.getElementById("conf-value-text").textContent = `${pct}%`;
+      }
+
+      document.getElementById("raw-readout-text").textContent = showRawConfidence
+        ? `Showing Raw (${rawPct}%) • Switch to Calibrated (${calPct}%)`
+        : `Raw Softmax: ${rawPct}% (Click to compare)`;
+    }
+
+    function toggleRawConfidence() {
+      showRawConfidence = !showRawConfidence;
+      if (activeResult) updateConfidenceDisplay(activeResult);
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. MODULE 5 REMEDY TABS
+    // -------------------------------------------------------------------------
+    function setRemedyTab(tab) {
+      currentRemedyTab = tab;
+
+      const styles = {
+        organic: "px-2.5 py-2 rounded-lg text-xs font-bold transition-all bg-forest text-white shadow-xs",
+        traditional: "px-2.5 py-2 rounded-lg text-xs font-bold transition-all bg-wheat text-white shadow-xs",
+        chemical: "px-2.5 py-2 rounded-lg text-xs font-bold transition-all bg-alert text-white shadow-xs"
+      };
+      const inactive = "px-2.5 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900";
+
+      ["organic", "traditional", "chemical"].forEach((t) => {
+        document.getElementById(`tab-${t}`).className = t === tab ? styles[t] : inactive;
+      });
+
+      if (activeResult) {
+        const isReject = activeResult.class_id === "Not_a_Leaf" || activeResult.calibrated_conf < 0.50;
+        renderRemedyContent(activeResult, isReject);
+      }
+    }
+
+    function renderRemedyContent(result, isReject) {
+      const container = document.getElementById("remedy-content-area");
+      const dict = UI_STRINGS[currentLang];
+
+      if (isReject) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-3">
+            <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <span>${dict.remedy_blocked_msg}</span>
+          </div>
+        `;
+        return;
+      }
+
+      const entry = REMEDY_DB[result.class_id] || REMEDY_DB.Soybean_Rust;
+      const items = entry.remedies[currentRemedyTab][currentLang] || [];
+
+      const badgeMeta = {
+        organic: { cls: "bg-forest-soft text-forest", dot: "bg-forest-mid" },
+        traditional: { cls: "bg-wheat-soft text-wheat-dark", dot: "bg-wheat" },
+        chemical: { cls: "bg-alert-soft text-alert-dark", dot: "bg-alert" }
+      }[currentRemedyTab];
+
+      let warningHtml = "";
+      if (currentRemedyTab === "chemical" && entry.status !== "healthy") {
+        warningHtml = `
+          <div class="mb-3 p-3 rounded-xl bg-alert-soft/80 border border-alert/25 text-xs text-alert-dark font-medium flex items-start gap-2">
+            <svg class="w-4 h-4 shrink-0 mt-0.5 text-alert" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
+            </svg>
+            <span>${dict.kvk_warning}</span>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        ${warningHtml}
+        <ul class="space-y-2.5">
+          ${items.map((text, i) => `
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-ivory/80 border border-slate-200/70">
+              <span class="w-5 h-5 rounded-full ${badgeMeta.cls} flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">${i + 1}</span>
+              <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">${text}</span>
+            </li>
+          `).join("")}
+        </ul>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 13. LIVE JSON CONTRACT PREVIEW + CLIPBOARD COPY
+    // -------------------------------------------------------------------------
+    function updateJsonContractPreview(result, isReject, isWarn, isHealthy) {
+      const payload = {
+        module_1_output: {
+          class_id: result.class_id,
+          status: isReject ? "rejected" : (isHealthy ? "healthy" : "damaged"),
+          confidence: Number(result.calibrated_conf.toFixed(2)),
+          gate_decision: isReject ? "REJECT_RETAKE" : (isWarn ? "WARN_LOW_CONFIDENCE" : "PASS_VERIFIED"),
+          temperature_T: 1.42
+        },
+        module_5_lookup: isReject
+          ? { action: "block_remedy_prompt_retake" }
+          : {
+              remedy_key: result.class_id.toLowerCase(),
+              locale: currentLang,
+              priority_order: ["organic_first", "traditional", "chemical_if_severe"]
+            }
+      };
+      document.getElementById("json-contract-preview").textContent = JSON.stringify(payload, null, 2);
+    }
+
+    function copyJsonContract() {
+      const text = document.getElementById("json-contract-preview").textContent;
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        const label = document.getElementById("copy-json-label");
+        label.textContent = "Copied!";
+        setTimeout(() => { label.textContent = "Copy JSON"; }, 1800);
+      } catch (e) {
+        // Ignore clipboard failure quietly
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // -------------------------------------------------------------------------
+    // 14. MULTILINGUAL VOICE READOUT (WEB SPEECH API)
+    // -------------------------------------------------------------------------
+    function toggleVoiceReadout() {
+      if (isSpeaking) {
+        stopVoiceReadout();
+        return;
+      }
+      if (!activeResult) return;
+
+      const feedback = document.getElementById("voice-feedback");
+      if (!("speechSynthesis" in window)) {
+        feedback.textContent = "Voice readout is not supported in this browser.";
+        feedback.classList.remove("hidden");
+        return;
+      }
+
+      const entry = REMEDY_DB[activeResult.class_id] || REMEDY_DB.Not_a_Leaf;
+      const isReject = activeResult.class_id === "Not_a_Leaf" || activeResult.calibrated_conf < 0.50;
+      const pct = Math.round(activeResult.calibrated_conf * 100);
+
+      let spokenText = "";
+      if (isReject) {
+        spokenText = UI_STRINGS[currentLang].reject_gate_title + ". " + UI_STRINGS[currentLang].reject_gate_desc;
+      } else {
+        const firstOrganic = entry.remedies.organic[currentLang]?.[0] || "";
+        if (currentLang === "hi") {
+          spokenText = `ग्रामीण एआई निदान: ${entry.crop.hi}, ${entry.condition.hi}। विश्वास स्कोर ${pct} प्रतिशत है। जैविक उपाय: ${firstOrganic}`;
+        } else if (currentLang === "mr") {
+          spokenText = `ग्रामीण एआय निदान: ${entry.crop.mr}, ${entry.condition.mr}. विश्वास स्कोअर ${pct} टक्के आहे. सेंद्रिय उपाय: ${firstOrganic}`;
+        } else {
+          spokenText = `Gramin AI diagnosis: ${entry.crop.en}, ${entry.condition.en}. Calibrated confidence is ${pct} percent. Organic recommendation: ${firstOrganic}`;
+        }
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(spokenText);
+        const langMap = { en: "en-IN", hi: "hi-IN", mr: "mr-IN" };
+        utterance.lang = langMap[currentLang];
+        utterance.rate = 0.96;
+
+        // Match installed voice for selected Indian locale when available
+        const voices = window.speechSynthesis.getVoices();
+        const matched = voices.find((v) => v.lang.toLowerCase().startsWith(currentLang)) ||
+                        voices.find((v) => v.lang.toLowerCase() === "en-in");
+        if (matched) utterance.voice = matched;
+
+        utterance.onstart = () => {
+          isSpeaking = true;
+          document.getElementById("voice-btn-label").textContent = UI_STRINGS[currentLang].voice_stop;
+          feedback.textContent = `Playing audio (${langMap[currentLang]})...`;
+          feedback.classList.remove("hidden");
+        };
+        utterance.onend = () => stopVoiceReadout();
+        utterance.onerror = () => {
+          stopVoiceReadout();
+          feedback.textContent = "Audio playback unavailable — check system voice packs for this language.";
+          feedback.classList.remove("hidden");
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        stopVoiceReadout();
+      }
+    }
+
+    function stopVoiceReadout() {
+      isSpeaking = false;
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      document.getElementById("voice-btn-label").textContent = UI_STRINGS[currentLang].voice_listen;
+      document.getElementById("voice-feedback").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
